@@ -5356,7 +5356,7 @@ function vChoose(){
 /* ---------- الصفحة الرئيسية ---------- */
 const GAMES=[
   {id:'cards',ic:'🃏',t:'بطاقات',d:'اقلب البطاقة: حدث ↔ تاريخ',min:1},
-  {id:'quiz', ic:'❓',t:'اختبار',d:'10 أسئلة: متى؟ وماذا حدث؟',min:4},
+  {id:'quiz', ic:'❓',t:'اختبار',d:'كل التواريخ: متى؟ وماذا حدث؟',min:4},
   {id:'year', ic:'⌨️',t:'اكتب السنة',d:'تتذكّر السنة وتكتبها',min:1},
   {id:'order',ic:'⏳',t:'رتّب زمنيًا',d:'رتّب 4 أحداث من الأقدم للأحدث',min:4},
   {id:'speed',ic:'⚡',t:'أسبق أم أحدث؟',d:'تحدي 60 ثانية',min:2},
@@ -5411,7 +5411,7 @@ function evOpts(e){
 function vQuiz(first){
   HT.s='quiz'; clearT();
   if(first||!HT.q){ const P=pool(); if(P.length<4){toast('يلزم 4 تواريخ على الأقل');return vHome();}
-    HT.q={items:weakFirst(P,10).map(e=>{const k=Math.random()<.6?'when':'what';return{e,k,o:k==='when'?dateOpts(e):evOpts(e)}}),i:0,score:0,miss:[],lock:false}; }
+    HT.q={items:weakFirst(P,P.length).map(e=>{const k=Math.random()<.6?'when':'what';return{e,k,o:k==='when'?dateOpts(e):evOpts(e)}}),i:0,score:0,miss:[],lock:false}; }
   const q=HT.q;
   if(q.i>=q.items.length) return quizEnd();
   const it=q.items[q.i],e=it.e,w=it.k==='when';
@@ -5440,7 +5440,7 @@ const toLatin=s=>String(s).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(
 function vYear(first){
   HT.s='year'; clearT();
   if(first||!HT.y){ const P=pool(); if(!P.length){toast('لا توجد تواريخ ضمن التصفية');return vHome();}
-    HT.y={items:weakFirst(P,10),i:0,score:0,miss:[],done:false}; }
+    HT.y={items:weakFirst(P,P.length),i:0,score:0,miss:[],done:false}; }
   const y=HT.y; if(y.i>=y.items.length) return yearEnd();
   const e=y.items[y.i];
   put(topbar('اكتب السنة',(y.i+1)+' / '+y.items.length)+`<div class="ht-prog"><i style="width:${y.i/y.items.length*100}%"></i></div>
@@ -5740,7 +5740,7 @@ function tcNext(){ const c=HT.tc; c.i=(c.i+1)%c.deck.length; c.flip=false; vTCar
 function vTQuiz(first,kind){
   HT.s='tquiz'; clearT();
   if(first||!HT.tq){ const P=tpool(); if(P.length<4){toast('يلزم 4 مصطلحات على الأقل');return vTHome();}
-    HT.tq={kind,items:tweak(P,10).map(x=>({x,o:shuf([x,...tNear(x,3)])})),i:0,score:0,miss:[],lock:false}; }
+    HT.tq={kind,items:tweak(P,P.length).map(x=>({x,o:shuf([x,...tNear(x,3)])})),i:0,score:0,miss:[],lock:false}; }
   const q=HT.tq; if(q.i>=q.items.length) return tQuizEnd();
   const it=q.items[q.i],x=it.x,w=q.kind==='who';
   put(ttop(w?'ما المصطلح؟':'ما معناه؟',(q.i+1)+' / '+q.items.length)+`<div class="ht-prog"><i style="width:${q.i/q.items.length*100}%"></i></div>
@@ -5765,7 +5765,7 @@ function tQuizEnd(){
 function vTTF(first){
   HT.s='ttf'; clearT();
   if(first||!HT.tt){ const P=tpool(); if(P.length<4){toast('يلزم 4 مصطلحات على الأقل');return vTHome();}
-    HT.tt={items:tweak(P,10).map(x=>{ let y=x,truth=Math.random()<.5; if(!truth){ const c=tNear(x,1)[0]; if(c) y=c; else truth=true; } return {x,y,truth}; }),i:0,score:0,miss:[],lock:false}; }
+    HT.tt={items:tweak(P,P.length).map(x=>{ let y=x,truth=Math.random()<.5; if(!truth){ const c=tNear(x,1)[0]; if(c) y=c; else truth=true; } return {x,y,truth}; }),i:0,score:0,miss:[],lock:false}; }
   const t=HT.tt; if(t.i>=t.items.length) return tTFEnd();
   const it=t.items[t.i];
   put(ttop('صح أم خطأ',(t.i+1)+' / '+t.items.length)+`<div class="ht-prog"><i style="width:${t.i/t.items.length*100}%"></i></div>
@@ -6163,7 +6163,7 @@ function pRoleOpts(x){ return shuf([x,...pNear(x,3)]); }
 function vPQuiz(first){
   HT.s='pquiz'; clearT();
   if(first||!HT.pq){ const P=ppool(); if(P.length<4){toast('يلزم 4 شخصيات على الأقل');return vPHome();}
-    HT.pq={items:pweak(P,10).map(x=>{const k=(PFEM.has(x.id)||Math.random()<.55)?'who':'role';return{x,k,o:k==='who'?pNameOpts(x):pRoleOpts(x)}}),i:0,score:0,miss:[],lock:false}; }
+    HT.pq={items:pweak(P,P.length).map(x=>{const k=(PFEM.has(x.id)||Math.random()<.55)?'who':'role';return{x,k,o:k==='who'?pNameOpts(x):pRoleOpts(x)}}),i:0,score:0,miss:[],lock:false}; }
   const q=HT.pq; if(q.i>=q.items.length) return pQuizEnd();
   const it=q.items[q.i],x=it.x,w=it.k==='who';
   put(ptop('اختبار',(q.i+1)+' / '+q.items.length)+`<div class="ht-prog"><i style="width:${q.i/q.items.length*100}%"></i></div>
@@ -6188,7 +6188,7 @@ function pQuizEnd(){
 function vPTF(first){
   HT.s='ptf'; clearT();
   if(first||!HT.pt){ const P=ppool(); if(P.length<4){toast('يلزم 4 شخصيات على الأقل');return vPHome();}
-    HT.pt={items:pweak(P,10).map(x=>{ let y=x,truth=Math.random()<.5;
+    HT.pt={items:pweak(P,P.length).map(x=>{ let y=x,truth=Math.random()<.5;
       if(!truth){ const c=pNear(x,3); y=c.length?c[Math.floor(Math.random()*c.length)]:x; if(y===x) truth=true; }
       return {x,y,truth}; }),i:0,score:0,miss:[],lock:false}; }
   const t=HT.pt; if(t.i>=t.items.length) return pTFEnd();
@@ -6463,7 +6463,7 @@ var HELP={
  'h:choose':{i:'📜',t:'مادة التاريخ',p:'تنقسم المادة إلى أقسام تراجع كل واحد منها بألعاب مختلفة.',s:['<b>📅 التواريخ</b>: تواريخ البكالوريا مع ألعاب حفظ وترتيب زمني.','<b>👤 الشخصيات</b>: من هو؟ وما دوره؟','<b>📖 المصطلحات</b>: تعريفات مصطلحات الوحدات الثلاث.','<b>🗺️ الخرائط</b>: قادمة قريبًا.','الشريط والنسبة في كل بطاقة = مدى إتقانك لذلك القسم.'],tip:'استعمل «↩ اختيار المادة» أو 🏠 الرئيسية للعودة.'},
  'h:home':{i:'📅',t:'قسم التواريخ',p:'اختر لعبة لحفظ التواريخ.',s:['<b>التصفية</b> (الكل / وحدة / أخطائي) تنطبق على كل الألعاب.','اضغط على أي لعبة لتبدأ: بطاقات، اختبار، اكتب السنة، رتّب زمنيًا، أسبق أم أحدث، مطابقة، خط زمني.','«🎯 أخطائي» يجمع لك التواريخ التي أخطأت فيها.'],tip:'ابدأ بالبطاقات ثم انتقل للاختبار.'},
  'h:cards':{i:'🃏',t:'البطاقات',p:'احفظ الحدث وتاريخه.',s:['اضغط البطاقة لقلبها وترى الجواب.','اضغط «عرفته» أو «لم أحفظه» لتسجيل مستواك.','يمكنك تبديل الاتجاه (الحدث أولًا / التاريخ أولًا) والخلط.'],tip:''},
- 'h:quiz':{i:'❓',t:'الاختبار',p:'10 أسئلة: متى حدث هذا؟ وماذا حدث في هذا التاريخ؟',s:['اختر الإجابة الصحيحة من الخيارات.','ترى النتيجة وتراجع أخطاءك في النهاية.'],tip:''},
+ 'h:quiz':{i:'❓',t:'الاختبار',p:'كل التواريخ: متى حدث هذا؟ وماذا حدث في هذا التاريخ؟',s:['اختر الإجابة الصحيحة من الخيارات.','ترى النتيجة وتراجع أخطاءك في النهاية.'],tip:''},
  'h:order':{i:'⏳',t:'رتّب زمنيًا',p:'أمامك 4 أحداث.',s:['رتّبها من الأقدم إلى الأحدث بالضغط عليها بالترتيب.','تحقق من إجابتك لترى الترتيب الصحيح.'],tip:''},
  'h:speed':{i:'⚡',t:'أسبق أم أحدث؟',p:'تحدي 60 ثانية.',s:['تظهر لك أحداث؛ حدّد هل هو أسبق أم أحدث من الآخر.','اجمع أكبر عدد ممكن من الإجابات الصحيحة قبل انتهاء الدقيقة.'],tip:'يُحفظ لك أفضل رقم.'},
  'h:match':{i:'🔗',t:'المطابقة',p:'اربط كل حدث بتاريخه.',s:['اضغط الحدث ثم اضغط تاريخه.','أنهِ كل الأزواج بأسرع وقت وبأقل أخطاء.'],tip:'يسجّل الموقع أسرع وقت لك.'},
