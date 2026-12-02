@@ -4026,8 +4026,8 @@ function renderHome(el){
     ${wotdHTML}
     </div>`;
   $('#hbStart').onclick = ()=>{ if(last) openSet(UNITS[last.id], last.mode); else { const t = $('#hbUnitsHead'); if(t) t.scrollIntoView({behavior:'smooth', block:'start'}); } };
-  $('#hbVocab').onclick = ()=>openSet(makeSet('daily','🗂️','Vocabulary Practice','ممارسة المفردات', daily), 'flash');
-  $('#hbChal').onclick = ()=>openSet(makeSet('daily','⚡','Daily Challenge','التحدي اليومي', daily), 'challenge');
+  $('#hbVocab').onclick = ()=>openSet(makeSet('daily','🗂️','Vocabulary Practice','ممارسة المفردات', curLang()==='fr' ? seededShuffle(poolTerms(), Math.random) : daily), 'flash');
+  $('#hbChal').onclick = ()=>openSet(makeSet('daily','⚡','Daily Challenge','التحدي اليومي', curLang()==='fr' ? seededShuffle(poolTerms(), Math.random) : daily), 'challenge');
   if(dueList.length) $('#dueBanner').onclick = ()=>openSet(makeSet('due','⏰','Due for Review','مراجعة مستحقة', smartOrder(dueList).slice(0,40)), 'flash');
   $$('.hb-unit', el).forEach(c=>{
     const open = ()=>openSet(UNITS[c.dataset.key], 'menu');
