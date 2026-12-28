@@ -1,0 +1,42 @@
+/* Jib El BAC — مادة الشريعة */
+
+/* 🕌 مادة الشريعة */
+.sh-ch{display:flex;align-items:center;gap:8px;margin:22px 2px 10px;font:800 16px 'Tajawal',sans-serif;color:var(--ink)}
+.sh-ch small{font:600 12px 'Tajawal',sans-serif;color:var(--ink-faint)}
+.sh-uquiz{display:inline-flex;align-items:center;gap:6px;margin:2px 2px 16px;padding:9px 16px;border:1px solid var(--line);border-radius:99px;background:var(--primary-soft);color:var(--primary);font:800 13px 'Tajawal',sans-serif;cursor:pointer;box-shadow:var(--sh-sm);transition:transform .2s,box-shadow .2s}
+.sh-uquiz:hover{transform:translateY(-2px);box-shadow:var(--sh-md)}
+.sh-lrow{display:flex;align-items:center;gap:12px;padding:14px 16px;margin-bottom:10px;border:1px solid var(--line);border-radius:20px;background:var(--panel);box-shadow:var(--sh-sm)}
+.sh-num{flex:none;width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:var(--primary-soft);color:var(--primary);font:800 15px 'Plus Jakarta Sans','Tajawal',sans-serif;direction:ltr}
+.sh-lt{flex:1;min-width:0}
+.sh-lt b{display:block;font:800 15.5px/1.7 'Tajawal',sans-serif;color:var(--ink)}
+.sh-lt small{display:block;margin:2px 0 7px;font:600 12.5px 'Tajawal',sans-serif;color:var(--ink-dim)}
+.sh-act{display:flex;gap:8px;flex:none}
+.sh-act button{padding:9px 14px;border:1px solid var(--line);border-radius:99px;background:var(--panel-raised);color:var(--ink);font:700 13px 'Tajawal',sans-serif;cursor:pointer;box-shadow:var(--sh-sm);transition:transform .2s,box-shadow .2s}
+.sh-act button.q{background:var(--primary-soft);color:var(--primary)}
+.sh-act button:hover{transform:translateY(-2px);box-shadow:var(--sh-md)}
+@media(max-width:560px){.sh-lrow{flex-wrap:wrap}.sh-act{width:100%}.sh-act button{flex:1}}
+.sh-head{padding:18px 20px;margin-bottom:14px;border-radius:24px;background:var(--hero);color:#fff;box-shadow:var(--sh-lg2)}
+.sh-head h2{margin:8px 0 0;font:800 clamp(19px,4.6vw,24px)/1.7 'Tajawal',sans-serif;color:#fff}
+.sh-badge{display:inline-block;padding:4px 12px;border-radius:99px;background:rgba(255,255,255,.2);font:700 12.5px 'Tajawal',sans-serif;color:#fff}
+.sh-sec{padding:16px 18px;margin-bottom:12px;border:1px solid var(--line);border-radius:22px;background:var(--panel);box-shadow:var(--sh-sm)}
+.sh-sec h3{margin:0 0 12px;font:800 16.5px/1.7 'Tajawal',sans-serif;color:var(--primary)}
+.sh-ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.sh-ul li{position:relative;padding-inline-start:20px;font:600 15px/1.95 'Tajawal',sans-serif;color:var(--ink)}
+.sh-ul li::before{content:"";position:absolute;inset-inline-start:3px;top:.95em;width:7px;height:7px;border-radius:50%;background:var(--primary)}
+.sh-ul li.sub{padding-inline-start:38px;font-weight:500;color:var(--ink-dim)}
+.sh-ul li.sub::before{inset-inline-start:20px;top:1em;width:6px;height:6px;background:var(--ink-faint)}
+.sh-ay{color:var(--primary);font-weight:800}
+.sh-tbw{overflow-x:auto;margin-top:12px}
+.sh-tb{width:100%;border-collapse:collapse;font:600 13.5px/1.8 'Tajawal',sans-serif}
+.sh-tb th,.sh-tb td{padding:8px 10px;border:1px solid var(--line);text-align:start;vertical-align:top}
+.sh-tb th{background:var(--primary-soft);color:var(--primary);font-weight:800}
+.sh-q{font:800 clamp(17px,4.4vw,21px)/1.95 'Tajawal',sans-serif;color:var(--ink);text-align:start}
+.sh-exp{margin-top:14px;padding:14px 16px;border:1.5px solid var(--line);border-radius:18px;font:600 14.5px/1.95 'Tajawal',sans-serif}
+.sh-exp.good{background:var(--good-soft);border-color:var(--good)}.sh-exp.bad{background:var(--pink-soft);border-color:var(--pink)}
+.sh-exp b{display:block;margin-bottom:4px}
+.sh-exp p{margin:0;color:var(--ink)}
+.sh-miss{list-style:none;margin:16px 0;padding:0;display:grid;gap:10px;text-align:start}
+.sh-miss li{padding:12px 14px;border:1.5px solid var(--line);border-radius:16px;background:var(--panel);font:600 14px/1.9 'Tajawal',sans-serif;color:var(--ink)}
+.sh-miss li i{display:block;font-style:normal;color:var(--pink)}
+.sh-miss li b{display:block;color:var(--good)}
+.sh-goquiz{width:100%;margin-top:6px}

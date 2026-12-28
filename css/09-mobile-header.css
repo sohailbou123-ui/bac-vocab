@@ -1,0 +1,40 @@
+/* Jib El BAC — إصلاح الهيدر على الجوال */
+
+/* ===== إصلاح الهيدر على الجوال: بروفايل ظاهر + صورتان أصغر + شريط ثيم لا يختفي ===== */
+.mh-prof{ display:none; }
+.mh-prof .pf-lv{ display:none; }
+
+/* شريط الثيم: صف واحد يتمرّر أفقيًا، بدون blur (يختفي على بعض الأجهزة) وبألوان ثابتة */
+.masthead .theme-switch{ max-width:100%; min-width:0; box-sizing:border-box; flex-wrap:nowrap!important; overflow-x:auto; overflow-y:hidden; justify-content:flex-start!important; -webkit-overflow-scrolling:touch; overscroll-behavior-x:contain; scrollbar-width:none; -webkit-backdrop-filter:none!important; backdrop-filter:none!important; background:rgba(0,0,0,.32); border:1px solid rgba(255,255,255,.4); border-radius:99px; padding:4px; position:relative; z-index:2; }
+.masthead .theme-switch::-webkit-scrollbar{ display:none; }
+.masthead .theme-switch>button{ flex:0 0 auto; height:34px!important; min-height:34px; min-width:34px; white-space:nowrap; -webkit-tap-highlight-color:transparent; }
+.masthead .theme-switch>button:first-child{ margin-inline-start:auto; }
+.masthead .theme-switch>button:last-child{ margin-inline-end:auto; }
+.masthead .theme-switch button:not(.active):not(.mh-home) .tl{ color:#fff; text-shadow:0 1px 3px rgba(0,0,0,.5); }
+
+@media(max-width:899px){
+  body:not([data-view="study"]) .masthead{ grid-template-columns:auto minmax(0,1fr) auto!important; column-gap:10px!important; row-gap:2px!important; padding-inline:12px!important; overflow:visible; }
+  body:not([data-view="study"]) .masthead .masthead-icon-stack{ grid-column:1!important; grid-row:1 / span 2!important; gap:4px!important; min-width:0; }
+  body:not([data-view="study"]) .masthead .title-row{ grid-column:2!important; grid-row:1!important; min-width:0; flex-wrap:wrap; row-gap:2px; }
+  body:not([data-view="study"]) .masthead .creator-credit{ grid-column:2!important; grid-row:2!important; min-width:0; font-size:11px!important; line-height:1.4; }
+  body:not([data-view="study"]) .masthead .theme-switch{ grid-column:1 / -1!important; grid-row:3!important; justify-self:center!important; margin:6px 0 0!important; }
+  body:not([data-view="study"]) .masthead .bac-strip{ grid-row:4!important; }
+
+  /* صورتا المطوّرين: أصغر وبدون هدر المساحة */
+  body:not([data-view="study"]) .masthead .masthead-icon-stack .masthead-avatar{ width:38px!important; height:38px!important; border-width:2px!important; border-radius:11px!important; }
+  body:not([data-view="study"]) .masthead .masthead-lily{ width:30px; height:30px; margin-inline-start:0; }
+  body[data-view="welcome"] .masthead .hf{ zoom:.4; }
+
+  /* بروفايل الطالب: ظاهر دائمًا في الهيدر (الشريط الجانبي مخفي على الجوال) */
+  body:not([data-view="study"]) .mh-prof{ display:flex; grid-column:3; grid-row:1 / span 2; align-self:center; position:relative; width:54px; height:54px; border-radius:50%; border:2.5px solid rgba(255,255,255,.85); box-shadow:0 4px 14px rgba(0,0,0,.35); font-size:26px; overflow:visible; z-index:3; touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
+  body:not([data-view="study"]) .mh-prof img{ border-radius:50%; }
+  body:not([data-view="study"]) .mh-prof .pf-cam{ top:-4px; right:-4px; width:22px; height:22px; font-size:12px; }
+  body:not([data-view="study"]) .masthead h1{ font-size:clamp(17px,5vw,24px)!important; }
+}
+body[data-view="study"] .mh-prof{ display:none!important; }
+@media(max-width:380px){
+  body[data-view="welcome"] .masthead .hf{ display:none; }
+  body:not([data-view="study"]) .masthead .masthead-icon-stack .masthead-avatar{ width:34px!important; height:34px!important; }
+  body:not([data-view="study"]) .mh-prof{ width:48px; height:48px; }
+  .masthead .bac-badge{ font-size:10px; padding:3px 8px; }
+}

@@ -1,0 +1,170 @@
+/* Jib El BAC — هوية Jib El BAC والإصلاحات والإضافات */
+
+/* ===== هوية Jib El BAC: الطالب + الكتب + العبارات التحفيزية ===== */
+:root[data-theme="bac"]{
+  --bg:#1a0b0d;
+  --bg-grad:radial-gradient(900px 520px at 100% -10%,rgba(255,106,0,.30),transparent 60%),radial-gradient(800px 560px at 0% 0%,rgba(255,45,60,.22),transparent 55%),#1a0b0d;
+  --bg-pattern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='none' stroke='%23ff7a2f' stroke-opacity='.13' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M18 30l14-6 14 6-14 6zM24 34v7q8 4 16 0v-7'/%3E%3Cpath d='M78 84h14v16H78zM92 84l8-3v16l-8 3'/%3E%3Cpath d='M92 22l4 8 8 4-8 4-4 8-4-8-8-4 8-4z'/%3E%3C/g%3E%3C/svg%3E");
+  --panel:#27131a; --panel-raised:#321a22;
+  --ink:#fff3ea; --ink-dim:#e0b9a6; --ink-faint:#9a7566;
+  --line:#4a2530; --line-soft:#3a1d26;
+  --primary:#ff5a1f; --primary-2:#ff9a1f; --primary-soft:#3a1a14; --on-primary:#fff;
+  --yellow:#ffb020; --yellow-soft:#3a2a10;
+  --blue:#ff7a2f; --blue-soft:#3a1a14;
+  --pink:#ff4d6d; --pink-soft:#3a1620;
+  --good:#2fd08a; --good-soft:#0f3329;
+  --radius:18px;
+  --sh-sm:0 1px 2px rgba(0,0,0,.45),0 2px 10px rgba(0,0,0,.3);
+  --sh-md:0 6px 16px rgba(0,0,0,.45),0 14px 34px rgba(0,0,0,.35);
+  --sh-lg2:0 14px 36px rgba(0,0,0,.5),0 24px 60px rgba(255,70,30,.28);
+  --hero:linear-gradient(120deg,#ff2d3d 0%,#ff5a1f 55%,#ff8a00 115%);
+  --focus:0 0 0 4px rgba(255,106,0,.32);
+  color-scheme:dark;
+}
+:root[data-theme="bac"] body{ background:var(--bg-pattern),var(--bg-grad); background-attachment:fixed; }
+:root[data-theme="bac"] #vtStars{ display:none; }
+:root[data-theme="bac"] .bac-badge{ color:#d9360b; }
+:root[data-theme="bac"] .masthead h1{ text-shadow:0 2px 16px rgba(120,10,0,.45); }
+:root[data-theme="bac"] .fab{ background:linear-gradient(135deg,#ff3b3b,#ff9a1f); color:#fff; box-shadow:0 10px 28px -6px rgba(255,80,30,.65); }
+:root[data-theme="bac"] .btn.primary,:root[data-theme="bac"] .nav-btn.active{ box-shadow:0 8px 22px rgba(255,80,30,.38)!important; }
+:root[data-theme="bac"] .mic-btn{ box-shadow:0 12px 28px rgba(255,80,30,.45); }
+:root[data-theme="bac"] .card,:root[data-theme="bac"] .menu-card,:root[data-theme="bac"] .unit-card{ border-color:var(--line); box-shadow:var(--sh-sm); }
+:root[data-theme="bac"] .unit-card:hover,:root[data-theme="bac"] .menu-card:hover{ border-color:#ff7a2f; box-shadow:0 10px 30px rgba(255,90,31,.25); }
+
+/* الأثواب الأخرى تأخذ نفس الروح: تدرّج حار + قبعة وكتب */
+:root[data-theme="pink"]{ --hero:linear-gradient(120deg,#ff5f9e 0%,#ff6a6a 55%,#ffa24c 125%); }
+
+/* ===== شريط الهوية داخل الهيدر ===== */
+.masthead{ position:relative; }
+.bac-strip{ grid-column:1/-1; grid-row:3; display:flex; flex-direction:column; align-items:center; gap:8px; margin-top:12px; text-align:center; font-family:'Tajawal',sans-serif; position:relative; z-index:1; }
+.bac-tag{ margin:0; font-size:18px; font-weight:800; color:#fff; text-shadow:0 2px 10px rgba(0,0,0,.25); }
+.bac-chips{ display:flex; flex-wrap:wrap; justify-content:center; gap:6px 12px; font-size:12.5px; font-weight:700; color:rgba(255,255,255,.95); }
+.bac-chips span::before{ content:'✓'; display:inline-grid; place-items:center; width:17px; height:17px; margin-inline-end:5px; border-radius:50%; background:#22c55e; color:#fff; font-size:11px; font-weight:800; vertical-align:1px; }
+.bac-motto{ display:inline-block; min-height:28px; padding:3px 16px; border-radius:99px; background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.35); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); font-size:14px; font-weight:800; color:#fff; transition:opacity .45s; }
+.bac-motto.swap{ opacity:0; }
+.bac-art{ position:absolute; inset-inline-start:-6px; bottom:-14px; width:104px; height:auto; z-index:0; pointer-events:none; transform:rotate(-6deg); filter:drop-shadow(0 8px 14px rgba(0,0,0,.35)); opacity:.95; }
+.bac-trophy{ position:absolute; inset-inline-end:12px; top:10px; font-size:30px; z-index:0; opacity:.5; transform:rotate(8deg); pointer-events:none; }
+@media(max-width:560px){ .bac-art{ width:78px; bottom:-10px; } .bac-tag{ font-size:15px; } .bac-chips{ font-size:11.5px; } .bac-trophy{ display:none; } }
+@media(min-width:561px){ .masthead .bac-strip{ padding-inline:90px; } }
+body[data-view="study"] .bac-strip,body[data-view="study"] .bac-art,body[data-view="study"] .bac-trophy{ display:none; }
+@media(prefers-reduced-motion:reduce){ .bac-motto{ transition:none; } }
+
+.mys-fab{ position:fixed; right:12px; bottom:calc(12px + env(safe-area-inset-bottom,0px)); z-index:900; width:46px; height:46px; padding:0; border-radius:50%; border:none; cursor:pointer; display:flex; align-items:center; justify-content:center; line-height:1; color:#fff; font-family:'Tajawal',sans-serif; background:linear-gradient(135deg,#8b5cf6,#ec4899); box-shadow:0 4px 12px -4px rgba(168,85,247,.6); opacity:.88; transition:opacity .2s; }
+.mys-fab:hover{ opacity:1; }
+.mys-t{ font-size:12px; font-weight:800; }
+.mys-fab:focus-visible{ outline:3px solid #fff; outline-offset:2px; }
+body[data-view="study"] .mys-fab{ display:none; }
+@media(prefers-reduced-motion:reduce){ .mys-fab,.mys-q{ animation:none; } }
+
+/* 🖱️ إصلاح النقر: البطاقة ما تتحرّك تحت المؤشر (كان الرفع عند المرور يُفلت النقر عند الحواف) */
+.unit-card:hover,.menu-card:hover,.wl-sub:hover{ transform:none !important; }
+.unit-card,.menu-card{ transform:none; }
+.wl-sub{ transform:none !important; }
+/* ⚡ وضع الأجهزة الضعيفة: لا تُخفِ المحتوى (كان .stg يبدأ شفافاً ويعتمد على الحركة) */
+html.lite .stg,html.lite [class*="stg"]{ opacity:1 !important; transform:none !important; }
+
+.dua-box.rk-box{ max-width:560px; max-height:92vh; overflow:auto; }
+.rk-path{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; padding:10px 18px 4px; }
+.rk{ position:relative; display:flex; flex-direction:column; align-items:center; text-align:center; gap:4px; padding:16px 8px 14px; border-radius:20px; border:1px solid var(--c); border:1px solid color-mix(in srgb,var(--c) 60%,transparent); background:radial-gradient(circle at 50% 0%,color-mix(in srgb,var(--c) 38%,transparent),color-mix(in srgb,var(--c) 8%,transparent) 70%); box-shadow:0 0 18px color-mix(in srgb,var(--c) 28%,transparent); animation:rkIn .5s ease-out both, rkFloat 3.2s ease-in-out infinite; }
+.rk:nth-child(1){animation-delay:0s,0s}.rk:nth-child(2){animation-delay:.08s,.4s}.rk:nth-child(3){animation-delay:.16s,.8s}.rk:nth-child(4){animation-delay:.24s,1.2s}.rk:nth-child(5){animation-delay:.32s,1.6s}.rk:nth-child(6){animation-delay:.4s,2s}
+.rk:nth-child(6){ border-width:2px; box-shadow:0 0 26px color-mix(in srgb,var(--c) 55%,transparent); }
+@keyframes rkIn{ from{opacity:0;transform:translateY(8px) scale(.94)} to{opacity:1;transform:none} }
+@keyframes rkFloat{ 0%,100%{translate:0 0} 50%{translate:0 -4px} }
+.rk-i{ font-size:42px; line-height:1; filter:drop-shadow(0 0 10px var(--c)); }
+.rk-t{ display:flex; flex-direction:column; gap:2px; }
+.rk-t b{ color:var(--c); font-size:17px; font-weight:800; }
+.rk-t small{ color:var(--ink-dim); font-size:12px; font-weight:600; }
+.rk-s{ display:none; }
+@media(max-width:420px){ .rk-path{ grid-template-columns:repeat(2,1fr); } }
+.rk-ask{ padding-top:14px; padding-bottom:0; }
+@media(prefers-reduced-motion:reduce){ .rk{ animation:none !important; } }
+
+/* إصلاحات الهيدر */
+.bac-trophy{ display:none!important; }
+.theme-switch button.active .tl{ color:#1b1b22!important; }
+
+/* ===== رسالة الدعاء والمشاركة ===== */
+.dua-ov{ position:fixed;top:0;right:0;bottom:0;left:0; inset:0; z-index:99999; display:none; align-items:center; justify-content:center; padding:18px; background:rgba(10,5,20,.62); backdrop-filter:blur(5px); -webkit-backdrop-filter:blur(5px); }
+.dua-ov.on{ display:flex; animation:duaIn .35s ease-out; }
+@keyframes duaIn{ from{opacity:0} to{opacity:1} }
+.dua-box{ width:100%; max-width:420px; border-radius:26px; overflow:hidden; background:var(--panel); color:var(--ink); box-shadow:0 24px 70px rgba(0,0,0,.45); font-family:'Tajawal',sans-serif; text-align:center; }
+.dua-head{ padding:22px 20px 16px; background:linear-gradient(120deg,#ff2d3d,#ff5a1f 55%,#ff8a00 115%); color:#fff; }
+.dua-head .ic{ font-size:38px; line-height:1; } .dua-head h2{ margin:6px 0 0; font-size:20px; font-weight:800; }
+.dua-body{ padding:18px 20px 6px; font-size:15.5px; line-height:2; color:var(--ink-dim); }
+.dua-body b{ color:var(--ink); } .dua-body .hadith{ display:block; margin-top:8px; padding:8px 12px; border-radius:14px; background:var(--primary-soft,#fff3ea); color:var(--ink); font-weight:800; }
+.dua-act{ display:flex; flex-direction:column; gap:10px; padding:14px 20px 20px; }
+.dua-share{ border:none; cursor:pointer; padding:13px; border-radius:16px; font:800 16px 'Tajawal',sans-serif; color:#fff; background:linear-gradient(120deg,#ff3b3b,#ff9a1f); box-shadow:0 8px 20px rgba(255,80,30,.35); }
+.dua-row{ display:flex; gap:8px; } .dua-row a,.dua-row button{ flex:1; text-decoration:none; text-align:center; cursor:pointer; padding:10px 6px; border-radius:14px; border:1.5px solid var(--line); background:var(--panel-raised); color:var(--ink); font:700 13.5px 'Tajawal',sans-serif; }
+.dua-close{ border:none; background:none; cursor:pointer; color:var(--ink-faint); font:700 14px 'Tajawal',sans-serif; padding:4px; }
+.dua-share:focus-visible,.dua-row a:focus-visible,.dua-row button:focus-visible,.dua-close:focus-visible{ outline:3px solid #ff9a1f; outline-offset:2px; }
+
+.soon-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:0 0 22px}
+.soon-card{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 10px 14px;text-align:center;border-radius:20px;border:1.5px dashed var(--ac);border:1.5px dashed color-mix(in srgb,var(--ac) 55%,var(--line));background:var(--panel);background:color-mix(in srgb,var(--ac) 8%,var(--panel));opacity:.95}
+.soon-card .si{font-size:34px;line-height:1;filter:grayscale(.15)}
+.soon-card b{font:800 15px 'Tajawal',sans-serif;color:var(--ink)}
+.soon-card em{font:800 11px 'Tajawal',sans-serif;font-style:normal;padding:3px 11px;border-radius:99px;background:var(--ac);color:#fff}
+@supports not (background:color-mix(in srgb,red,blue)){.soon-card{background:var(--panel);border-color:var(--line)}}
+.fb-card{display:flex;align-items:center;gap:14px;margin:6px 0 18px;padding:16px 18px;border-radius:22px;text-decoration:none;color:var(--ink);background:var(--panel);border:1.5px solid var(--line);box-shadow:var(--sh-sm);transition:transform .2s,box-shadow .2s,border-color .2s}
+.fb-card:hover{transform:translateY(-3px);box-shadow:var(--sh-md);border-color:#229ED9}
+.fb-ic{font-size:30px;flex:none}
+.fb-tx{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
+.fb-tx b{font:800 16px 'Tajawal',sans-serif}
+.fb-tx small{font:600 12.5px 'Tajawal',sans-serif;color:var(--ink-dim);line-height:1.5}
+.fb-go{flex:none;padding:9px 15px;border-radius:99px;background:#229ED9;color:#fff;font:800 12.5px 'Tajawal',sans-serif;white-space:nowrap}
+@media(max-width:480px){.fb-card{flex-wrap:wrap}.fb-go{width:100%;text-align:center}}
+.rw-teaser{position:relative;overflow:hidden;margin:16px 0 6px;padding:18px 16px 16px;border-radius:24px;text-align:center;color:#fff;background:linear-gradient(135deg,#1b1340,#5b2bd6 55%,#ff8a3d 130%);box-shadow:var(--sh-md);border:1px solid rgba(255,255,255,.22)}
+.rw-teaser::before{content:"";position:absolute;inset:-40% -10% auto auto;width:260px;height:260px;background:radial-gradient(circle,rgba(255,255,255,.28),transparent 68%);pointer-events:none}
+.rw-pill{display:inline-block;padding:4px 13px;border-radius:99px;background:rgba(255,255,255,.2);font:800 11.5px 'Tajawal',sans-serif;letter-spacing:.3px}
+.rw-teaser h3{margin:9px 0 5px;font:800 20px 'Tajawal',sans-serif}
+.rw-teaser p{margin:0 auto 12px;max-width:520px;font:600 13.5px/1.7 'Tajawal',sans-serif;opacity:.95}
+.rw-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.rw-row span{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:99px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);font:700 12.5px 'Tajawal',sans-serif}
+@media(prefers-reduced-motion:no-preference){.rw-pill{animation:rwPulse 2.4s ease-in-out infinite}}
+@keyframes rwPulse{50%{box-shadow:0 0 0 6px rgba(255,255,255,.12)}}
+
+.mys-fab{display:none!important}
+#side{position:fixed;top:0;right:0;bottom:0;width:216px;z-index:70;display:flex;flex-direction:column;gap:6px;padding:20px 14px;background:var(--panel);border-left:2px solid var(--line);font-family:'Tajawal',sans-serif}
+.sd-logo{text-align:center;padding:4px 0 14px;border-bottom:1px solid var(--line-soft);margin-bottom:6px}
+.sd-logo b{display:block;font:800 21px 'Plus Jakarta Sans','Tajawal',sans-serif;color:var(--ink)}
+.sd-logo span{font-size:12px;color:var(--ink-dim);letter-spacing:.14em}
+.sd-item{display:flex;align-items:center;gap:12px;width:100%;padding:11px 14px;border:0;border-radius:12px;background:transparent;color:var(--ink-dim);font:700 14.5px 'Tajawal',sans-serif;text-align:start;cursor:pointer}
+.sd-item i{font-style:normal;font-size:18px;width:24px;text-align:center}
+.sd-item:hover,.sd-item:focus-visible{background:var(--yellow-soft);color:var(--ink);outline:none}
+@media(min-width:900px){body{padding-right:calc(216px + 16px)}}
+@media(max-width:899px){
+ body{padding-bottom:84px}
+ #side{top:auto;left:0;right:0;width:auto;flex-direction:row;gap:2px;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));border-left:0;border-top:2px solid var(--line)}
+ .sd-logo{display:none}
+ .sd-item{flex:1;flex-direction:column;gap:2px;padding:6px 4px;font-size:12px;text-align:center}
+ .fab-wrap{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+}
+
+.sd-grp{display:flex;flex-direction:column}
+.sd-panel{display:none;flex-direction:column;gap:6px;padding:4px 6px 10px}
+.sd-grp.open .sd-panel{display:flex}
+.sd-grp.open>.sd-item{background:var(--yellow);color:var(--ink)}
+.sd-act{display:flex;align-items:center;gap:8px;width:100%;padding:9px 12px;border:1px solid var(--line-soft);border-radius:10px;background:var(--panel-raised);color:var(--ink);font:700 13px 'Tajawal',sans-serif;text-align:start;cursor:pointer;text-decoration:none}
+.sd-act:hover,.sd-act:focus-visible{border-color:var(--yellow);outline:none}
+@media(max-width:899px){
+ .sd-grp{flex:1;flex-direction:row}.sd-grp>.sd-item{flex:1}
+ .sd-panel{position:fixed;left:8px;right:8px;bottom:calc(66px + env(safe-area-inset-bottom,0px));z-index:80;padding:10px;background:var(--panel);border:2px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+}
+/* motivating rocket */
+.fab{position:relative}
+.fab::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;inset:0;border-radius:50%;border:2px solid var(--yellow);pointer-events:none;animation:fabRing 2.4s ease-out infinite}
+@keyframes fabRing{from{transform:scale(1);opacity:.75}to{transform:scale(1.75);opacity:0}}
+.fab-wrap.open .fab::after,html.lite .fab::after{animation:none;opacity:0}
+@media(prefers-reduced-motion:reduce){.fab::after{animation:none;opacity:0}}
+.fab-menu button[data-a="sg"]{background:linear-gradient(120deg,#ff3b3b,#ff9a1f);color:#fff;border-color:transparent;font-weight:800}
+.vd-tabs{flex-wrap:wrap}
+.vd-tab{flex:1 0 auto}
+.sd-avatar{width:72px;height:72px;margin:0 auto 10px;border:2.5px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;transform:rotate(-7deg);box-shadow:0 6px 14px rgba(0,0,0,.22)}
+.sd-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.sd-logo{text-align:start}
+.sd-row{display:flex;align-items:center;gap:10px}
+.sd-logo .sd-avatar{width:56px;height:56px;flex:none;margin:0;border:3px solid #fff;border-radius:50%;transform:none;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.sd-tt{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0}
+.sd-logo .sd-tt b{font-size:19px;line-height:1.1}
+.sd-logo .sd-pill{font:800 11px 'Tajawal',sans-serif;letter-spacing:0;background:#fff;color:#14171f;border-radius:99px;padding:2px 10px}
+.sd-logo .sd-cr{margin-top:10px;font-size:11px;color:var(--ink-dim)}
+.sd-logo .sd-cr b{display:inline;font:800 11px 'Tajawal',sans-serif;color:var(--ink)}

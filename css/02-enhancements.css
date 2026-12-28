@@ -1,0 +1,92 @@
+/* Jib El BAC — لمسات ومكوّنات: خلفية متحركة، مشاركة، تثبيت، إعدادات */
+
+/* ===== لمسة جمالية وتفاعلية ===== */
+body::before{content:"";position:fixed;top:0;right:0;bottom:0;left:0;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(600px 400px at 85% -5%,rgba(255,210,63,.18),transparent 60%),radial-gradient(500px 380px at 5% 105%,rgba(91,140,255,.16),transparent 60%);animation:bgShift 14s ease-in-out infinite alternate}
+@keyframes bgShift{to{filter:hue-rotate(25deg);transform:scale(1.06)}}
+.hero2{position:relative;overflow:hidden;padding:26px 22px;margin-bottom:18px;border-radius:26px;border:1.5px solid var(--line);background:linear-gradient(135deg,var(--yellow-soft),var(--panel) 70%);box-shadow:0 14px 40px -18px rgba(0,0,0,.45);animation:riseIn .6s both}
+.hero2 .orb{position:absolute;border-radius:50%;filter:blur(38px);opacity:.55;pointer-events:none;animation:floatOrb 7s ease-in-out infinite alternate}
+.hero2 .o1{width:170px;height:170px;background:var(--yellow);top:-50px;left:-40px}
+.hero2 .o2{width:140px;height:140px;background:var(--blue);bottom:-50px;right:20%;animation-delay:-3s}
+@keyframes floatOrb{to{transform:translate(30px,22px) scale(1.2)}}
+.hero2>*:not(.orb){position:relative}
+.hero2-top{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.hero2 h2{font-family:'Tajawal',sans-serif;font-size:clamp(24px,5vw,34px);font-weight:800;margin:4px 0 6px;background:linear-gradient(90deg,var(--ink),var(--yellow),var(--ink));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:200% center}}
+.hero2 p{color:var(--ink-dim);margin:0 0 14px;font-family:'Tajawal',sans-serif}
+.hero2-stats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.hero2-stats span{padding:7px 14px;border-radius:999px;background:var(--panel-raised);border:1px solid var(--line-soft);font-family:'Tajawal',sans-serif;font-size:13px;color:var(--ink-dim);transition:transform .2s}
+.hero2-stats span:hover{transform:translateY(-3px) scale(1.06)}
+.hero2-stats b{color:var(--yellow);font-size:16px}
+.unit-card,.menu-card,.card,.btn,.tab{will-change:transform}
+.unit-card{transition:transform .18s ease,box-shadow .25s ease,border-color .2s;transform-style:preserve-3d;position:relative;overflow:hidden}
+.unit-card::after,.menu-card::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(255,210,63,.22),transparent 55%)}
+.unit-card:hover::after,.menu-card:hover::after{opacity:1}
+.unit-card:hover{box-shadow:0 18px 36px -16px rgba(0,0,0,.55);border-color:var(--yellow)}
+.unit-card .icon{transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.unit-card:hover .icon{transform:scale(1.25) rotate(-8deg)}
+.unit-card .bar i,.bar i{transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.stg{opacity:0;animation:riseIn .5s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i,0)*55ms)}
+.btn,.tab,.menu-card{position:relative;overflow:hidden}
+.btn:active,.tab:active{transform:scale(.95)!important}
+.rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);transform:scale(0);animation:ripple .6s ease-out forwards;pointer-events:none}
+@keyframes ripple{to{transform:scale(2.6);opacity:0}}
+.cta-go{animation:ctaPulse 2.4s ease-in-out infinite}
+@keyframes ctaPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,210,63,.5)}50%{box-shadow:0 0 0 12px rgba(255,210,63,0)}}
+.spark{position:fixed;z-index:9999;pointer-events:none;font-size:18px;animation:sparkFly .8s ease-out forwards}
+@keyframes sparkFly{to{transform:translate(var(--dx),var(--dy)) scale(.4) rotate(220deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* ===== مشاركة / تثبيت / احتفال ===== */
+#vtStars{position:fixed;top:0;right:0;bottom:0;left:0;inset:0;z-index:-1;pointer-events:none;opacity:.55}
+.fab-wrap{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:900;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.fab{width:56px;height:56px;border-radius:50%;border:none;cursor:pointer;font-size:24px;background:linear-gradient(135deg,#f6d77a,#e0b458);color:#15130d;box-shadow:0 10px 28px -6px rgba(224,180,88,.7);transition:transform .25s cubic-bezier(.3,1.6,.5,1);animation:ctaPulse 3s infinite}
+.fab:hover{transform:scale(1.12) rotate(-8deg)}
+.fab-wrap.open .fab{transform:rotate(45deg)}
+.fab-menu{display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.fab-menu button{display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;border:1px solid var(--line-soft);background:var(--panel-raised);color:var(--ink);font:700 14px 'Tajawal',sans-serif;cursor:pointer;opacity:0;transform:translateY(16px) scale(.9);transition:all .28s cubic-bezier(.3,1.4,.5,1);box-shadow:0 8px 20px -10px rgba(0,0,0,.6)}
+.fab-wrap.open .fab-menu{pointer-events:auto}
+.fab-wrap.open .fab-menu button{opacity:1;transform:none}
+.fab-wrap.open .fab-menu button:nth-child(2){transition-delay:.05s}.fab-wrap.open .fab-menu button:nth-child(3){transition-delay:.1s}.fab-wrap.open .fab-menu button:nth-child(4){transition-delay:.15s}
+.fab-menu button:hover{border-color:var(--yellow);transform:translateX(4px)!important}
+/* نافذة الأدعية */
+.vt-duas{position:fixed;top:0;right:0;bottom:0;left:0;inset:0;z-index:1200;background:rgba(5,6,10,.64);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:18px;animation:vdFade .2s ease}
+.vd-box{position:relative;width:min(480px,100%);max-height:calc(100vh - 36px);display:flex;flex-direction:column;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:28px;padding:26px 18px 18px;font-family:'Tajawal',sans-serif;box-shadow:0 30px 80px rgba(0,0,0,.55);animation:vdPop .32s cubic-bezier(.3,1.4,.5,1)}
+.vd-x{position:absolute;top:12px;inset-inline-start:12px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--panel-raised);color:var(--ink-dim);font-size:15px;cursor:pointer}
+.vd-x:hover{color:var(--ink);border-color:var(--yellow)}
+.vd-box h3{margin:0 0 4px;text-align:center;font-size:22px;font-weight:800}
+.vd-sub{margin:0 0 14px;text-align:center;font-size:13px;color:var(--ink-dim)}
+.vd-tabs{display:flex;gap:6px;padding:4px;margin-bottom:12px;background:var(--panel-raised);border:1px solid var(--line-soft);border-radius:16px}
+.vd-tab{flex:1;padding:10px 6px;border:none;border-radius:12px;background:transparent;color:var(--ink-dim);font:700 13px 'Tajawal',sans-serif;cursor:pointer;transition:background .15s,color .15s}
+.vd-tab.on{background:linear-gradient(135deg,#f6d77a,#e0b458);color:#15130d}
+.vd-list{overflow:auto;display:flex;flex-direction:column;gap:10px;padding:2px}
+.vd-card{padding:16px 16px 12px;border:1px solid var(--line);border-radius:18px;background:var(--panel-raised);text-align:center}
+.vd-t{font-size:19px;line-height:2.05;font-weight:700}
+.vd-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;font-size:12px;color:var(--ink-faint)}
+.vd-copy{padding:6px 14px;border-radius:99px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:700 12px 'Tajawal',sans-serif;cursor:pointer}
+.vd-copy:hover{border-color:var(--yellow)}
+.vd-end{margin:12px 0 0;text-align:center;font-size:13px;color:var(--yellow)}
+@keyframes vdFade{from{opacity:0}to{opacity:1}}
+@keyframes vdPop{from{opacity:0;transform:translateY(18px) scale(.94)}to{opacity:1;transform:none}}
+@media(max-width:600px){.vt-duas{align-items:flex-end;padding:0}.vd-box{width:100%;border-radius:28px 28px 0 0;max-height:88vh;animation:vdUp .3s ease}@keyframes vdUp{from{transform:translateY(100%)}to{transform:none}}.vd-t{font-size:18px}}
+.vt-toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:9998;padding:11px 20px;border-radius:999px;background:var(--panel-raised);border:1px solid var(--yellow);color:var(--ink);font:700 14px 'Tajawal',sans-serif;box-shadow:0 12px 30px -10px rgba(0,0,0,.7);animation:floatUp 2.8s forwards}
+#vtConfetti{position:fixed;top:0;right:0;bottom:0;left:0;inset:0;z-index:9997;pointer-events:none}
+.vt-win{position:fixed;top:0;right:0;bottom:0;left:0;inset:0;z-index:9996;display:grid;place-items:center;background:rgba(8,8,12,.7);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:riseIn .35s both}
+.vt-win>div{max-width:340px;margin:20px;padding:30px 24px;text-align:center;border-radius:28px;border:1.5px solid var(--yellow);background:linear-gradient(160deg,var(--panel-raised),var(--yellow-soft));box-shadow:0 0 60px -10px rgba(224,180,88,.6)}
+.vt-win .tr{font-size:72px;animation:flame 1.4s ease-in-out infinite}
+.vt-win h3{font:800 24px 'Tajawal',sans-serif;margin:8px 0;color:var(--yellow)}
+.vt-win p{font:500 15px 'Tajawal',sans-serif;color:var(--ink-dim);margin:0 0 18px}
+
+.seg{display:flex;gap:6px;flex-wrap:wrap}.seg button{padding:8px 12px;border-radius:999px;border:1px solid var(--line-soft);background:var(--panel);color:var(--ink-dim);font:700 13px 'Tajawal',sans-serif;cursor:pointer;transition:.2s}.seg button.on{background:var(--yellow);color:#15130d;border-color:var(--yellow);transform:scale(1.05)}
+.set-hero{background:linear-gradient(135deg,var(--yellow-soft),var(--panel))}.set-goal{display:flex;justify-content:space-between;font-family:'Tajawal',sans-serif;margin-bottom:8px}.set-note{font:500 13px 'Tajawal',sans-serif;color:var(--ink-dim);margin-top:8px}
+#gearBtn{background:transparent;border:0;font-size:18px;cursor:pointer;transition:transform .5s}#gearBtn:hover{transform:rotate(180deg)}
+body.no-fx *,body.no-fx *::before,body.no-fx *::after{animation:none!important;transition:none!important}body.no-fx #vtStars{display:none}
+
+.install-card{position:relative;margin:0 0 16px;border-radius:20px;border:1.5px solid var(--yellow);background:linear-gradient(120deg,var(--yellow-soft),var(--panel));overflow:hidden;animation:riseIn .6s .15s both;box-shadow:0 10px 30px -14px rgba(224,180,88,.6)}
+.install-card::before{content:"";position:absolute;top:0;right:0;bottom:0;left:0;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.18) 50%,transparent 65%);transform:translateX(-100%);animation:sheen 3.5s infinite}
+@keyframes sheen{to{transform:translateX(100%)}}
+.ic-main{position:relative;display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;background:none;border:0;cursor:pointer;color:var(--ink);text-align:start;font-family:'Tajawal',sans-serif}
+.ic-ico{font-size:30px;animation:flame 2s ease-in-out infinite}
+.ic-txt{flex:1;display:flex;flex-direction:column;gap:2px}.ic-txt b{font-size:16px;font-weight:800}.ic-txt small{font-size:12.5px;color:var(--ink-dim)}
+.ic-btn{padding:9px 18px;border-radius:999px;background:var(--yellow);color:#15130d;font-weight:800;font-size:14px;box-shadow:0 6px 16px -6px rgba(224,180,88,.8)}
+.ic-x{position:absolute;top:4px;left:6px;background:none;border:0;color:var(--ink-faint);font-size:13px;cursor:pointer;padding:4px 7px;z-index:2}
+.ios-steps{text-align:right;font:500 15px/2 'Tajawal',sans-serif;color:var(--ink);margin:6px 0 16px;padding-inline-start:20px}

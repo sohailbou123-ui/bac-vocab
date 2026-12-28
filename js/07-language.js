@@ -1,0 +1,60 @@
+/* Jib El BAC — اختيار اللغة وروابط التواصل */
+
+// ============================================================
+//  LANGUAGE PICKER (أول شاشة)
+// ============================================================
+// روابط التواصل: أضف هنا أي حساب جديد (name / hint / url / color / svg)
+const SOCIALS = [
+  { name:'تيليجرام', hint:'تواصل معي مباشرة', url:'https://t.me/slam3likm', color:'#229ED9', svg:`<svg viewBox="0 0 240 240" fill="currentColor"><path d="M120 0C53.7 0 0 53.7 0 120s53.7 120 120 120 120-53.7 120-120S186.3 0 120 0zm55.6 82.1-19.6 92.5c-1.5 6.6-5.4 8.2-10.9 5.1l-30.2-22.3-14.6 14c-1.6 1.6-3 3-6.1 3l2.2-30.9 56.3-50.9c2.4-2.2-.5-3.4-3.8-1.2l-69.6 43.9-30-9.4c-6.5-2-6.6-6.5 1.4-9.6l117.4-45.3c5.4-2 10.1 1.3 8.4 9.1z"/></svg>` }
+];
+function socialRow(){
+  return `<div class="social-row"><div class="social-title">📣 تواصل معنا</div><div class="social-btns">${SOCIALS.map(x=>`<a class="social-btn" style="--sc:${x.color}" href="${esc(x.url)}" target="_blank" rel="noopener"><span class="si">${x.svg}</span><span class="st"><b>${esc(x.name)}</b><small>${esc(x.hint)}</small></span></a>`).join('')}</div></div>`;
+}
+function soonSubjects(){
+  const L=[['🌍','الجغرافيا','#16a085'],['📖','العربية','#8e5bd6'],['💭','الفلسفة','#e07a1f']];
+  return `<div class="hb-sec"><b>⏳ مواد قادمة قريبًا</b><small>نشتغل عليها</small></div>
+  <div class="soon-grid">${L.map(x=>`<div class="soon-card" style="--ac:${x[2]}"><span class="si">${x[0]}</span><b>${x[1]}</b><em>قريبًا</em></div>`).join('')}</div>`;
+}
+function feedbackCard(){
+  return `<a class="fb-card" href="https://t.me/slam3likm" target="_blank" rel="noopener">
+    <span class="fb-ic">💡</span>
+    <span class="fb-tx"><b>شاركنا انتقاداتك وأفكارك</b><small>عندك اقتراح أو ملاحظة أو مادة تحب نضيفها؟ قلّنا على تيليجرام</small></span>
+    <span class="fb-go">✈️ تيليجرام</span></a>`;
+}
+function renderLangPicker(el){
+  const info = {
+    en:{ title:'English', sub:'الإنجليزية', desc:'الأخلاق في العمل، السلامة، الفلك، المشاعر، الحضارات', units:['business','safety','astronomy','feelings','civ'] },
+    fr:{ title:'Français', sub:'الفرنسية', desc:'Projet 01 — النص التاريخي', units:['french'] }
+  };
+  const shariaStat = window.shariaStat ? window.shariaStat() : {lessons:0,total:0,known:0,pct:0};
+  el.innerHTML = `
+    <div class="sec-title" style="justify-content:center;font-size:19px;margin-top:6px">📚 اختر المادة <small>تقدر تغيّرها بأي وقت</small></div>
+    <div class="landing-grid lang-grid">
+      ${['en','fr'].map(l=>{
+        const terms = ALL_BY_LANG[l], mp = masteryPct(terms), seen = terms.filter(t=>!isNew(t)).length;
+        return `<div class="unit-card" role="button" tabindex="0" data-lang="${l}">
+          <div class="icon">${flagHTML(l, 60)}</div><div class="name">${info[l].title}</div><div class="sub">${info[l].sub}</div>
+          <div class="desc">${info[l].desc}</div><div class="count">${terms.length} مصطلح · ${info[l].units.length} ${info[l].units.length>1?'وحدات':'وحدة'}</div>
+          <div class="bar"><i style="width:${mp}%"></i></div><div class="mini">📈 ${mp}% متقن · ${seen}/${terms.length} تدربت</div>
+        </div>`; }).join('')}
+      <div class="unit-card" role="button" tabindex="0" id="openHistory" aria-label="التاريخ">
+        <div class="icon" style="font-size:54px;line-height:60px">📜</div><div class="name">التاريخ</div><div class="sub">مادة جديدة</div>
+        <div class="desc">تواريخ البكالوريا ★ مع ألعاب حفظ وترتيب زمني</div><div class="count">${(window.__HT?window.__HT.E.length:0)} تاريخًا · 3 وحدات</div>
+        <div class="bar"><i style="width:${window.__HT?Math.round(window.__HT.E.filter(e=>window.__HT.lv(e.id)>=2).length/window.__HT.E.length*100):0}%"></i></div><div class="mini">📈 تواريخ الوحدات الثلاث، والشخصيات والمصطلحات قريبًا</div>
+      </div>
+      <div class="unit-card" role="button" tabindex="0" id="openSharia" aria-label="الشريعة">
+        <div class="icon" style="font-size:54px;line-height:60px">🕌</div><div class="name">الشريعة</div><div class="sub">مادة جديدة</div>
+        <div class="desc">دروس العلوم الإسلامية كاملة مع كويز لكل درس</div><div class="count">${shariaStat.lessons} درسًا · ${shariaStat.total} سؤالًا</div>
+        <div class="bar"><i style="width:${shariaStat.pct}%"></i></div><div class="mini">📈 ${shariaStat.pct}% متقن · ${shariaStat.known}/${shariaStat.total} سؤال</div>
+      </div>
+    </div>
+    ${soonSubjects()}
+    ${feedbackCard()}`;
+  const hb=$('#openHistory', el); if(hb){ hb.addEventListener('click', ()=>openHistory()); hb.addEventListener('keydown', e=>{ if(e.key==='Enter' || e.key===' '){ e.preventDefault(); openHistory(); } }); }
+  const sb=$('#openSharia', el); if(sb){ sb.addEventListener('click', ()=>openSharia()); sb.addEventListener('keydown', e=>{ if(e.key==='Enter' || e.key===' '){ e.preventDefault(); openSharia(); } }); }
+  $$('.unit-card[data-lang]', el).forEach(c=>{
+    const pick = ()=>{ meta.settings.lang = c.dataset.lang; meta.dailySet = null; saveMeta(); go('home'); };
+    c.addEventListener('click', pick);
+    c.addEventListener('keydown', e=>{ if(e.key==='Enter' || e.key===' '){ e.preventDefault(); pick(); } });
+  });
+}
