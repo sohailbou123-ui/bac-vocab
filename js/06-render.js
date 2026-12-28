@@ -36,7 +36,7 @@ function render(){
     stage.className = '';
     if(ST.view === 'welcome'){ renderWelcome(stage); if(changed) stage.classList.add('view'); return; }
     if(ST.view === 'hist'){ renderHistory(stage); const ub0 = $('.byline b'); if(ub0) ub0.textContent = '3 وحدات'; if(changed) stage.classList.add('view'); return; }
-    if(ST.view === 'sharia'){ renderSharia(stage); const ub1 = $('.byline b'); if(ub1) ub1.textContent = '18 درسًا'; if(changed) stage.classList.add('view'); return; }
+    if(ST.view === 'sharia'){ renderSharia(stage); const ub1 = $('.byline b'); if(ub1) ub1.textContent = (window.shariaStat ? window.shariaStat().quizzes : 18) + ' كويزًا'; if(changed) stage.classList.add('view'); return; }
     const fn = curLang() ? ({ home:renderHome, review:renderReview, stats:renderStats, settings:renderSettings }[ST.view] || renderHome) : renderLangPicker;
     fn(stage);
   }

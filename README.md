@@ -59,7 +59,7 @@ js/                   منطق التطبيق مقسّم حسب الميزة (ي
 | `js/26-men-halo.js` | هالة ثيم الرجال |
 | `js/27-top-install.js` | زر التثبيت العلوي |
 | `js/28-history.js` | قسم التاريخ: التواريخ والشخصيات والمصطلحات |
-| `js/29-sharia.js` | مادة الشريعة: الدروس والكويز |
+| `js/29-sharia.js` | مادة الشريعة: الأسئلة والكويزات (18 كويزًا · 274 سؤالًا) |
 | `js/30-offline-gate.js` | بوابة الاتصال بالإنترنت |
 | `js/31-rewards-fab.js` | زر الجوائز العائم |
 | `js/32-rewards-modal.js` | نافذة الجوائز والرانكات |
@@ -76,7 +76,7 @@ js/                   منطق التطبيق مقسّم حسب الميزة (ي
 - **أين تضيف ماذا**:
   - مصطلحات إنجليزية/فرنسية: `data/vocabulary.js` (مصفوفات `safetyTerms` · `businessTerms` · `astronomyTerms` · `feelingsTerms` · `frenchTerms`) ثم أعد بناء `UNITS` أسفل الملف.
   - تواريخ / شخصيات / مصطلحات التاريخ: `js/28-history.js` (`HIST_RAW` · `PRAW` · `TRAW`).
-  - دروس وأسئلة الشريعة: `js/29-sharia.js` (`SH_LESSONS`).
+  - أسئلة الشريعة: `js/29-sharia.js` (`SH_QUIZ` — أضف الأسئلة الجديدة في آخر مصفوفة `q` لكل درس).
   - ثيم جديد أو تعديل ثيم: `js/01-themes.js` + `css/03-themes.css`.
 - ملف `sw.js` مسؤول عن الـ Service Worker، و`manifest.json` عن بيانات التطبيق المثبّت.
 

@@ -6,7 +6,7 @@
 function jibSections(){ return typeof socialRow==='function'?socialRow():''; }
 function renderWelcome(el){
   const H=window.__HT||null, L=curLang();
-  const shariaStat = window.shariaStat ? window.shariaStat() : {lessons:0,total:0,known:0,pct:0};
+  const shariaStat = window.shariaStat ? window.shariaStat() : {quizzes:0,total:0,known:0,pct:0};
   const nEn=ALL_BY_LANG.en.length, nFr=ALL_BY_LANG.fr.length;
   const nHist=H?H.E.length:0, nPeo=H?H.PE.length:0, nTer=H?H.TE.length:0;
   const mp=l=>masteryPct(ALL_BY_LANG[l]);
@@ -57,10 +57,10 @@ function renderWelcome(el){
       <span class="hb-new">جديد ✨</span>
       <div class="ic">🕌</div>
       <div class="nm">الشريعة</div>
-      <div class="tt">${shariaStat.lessons} درسًا · ${shariaStat.total} سؤالًا</div>
+      <div class="tt">${shariaStat.quizzes} كويز · ${shariaStat.total} سؤالًا</div>
       <div class="hb-bar"><i style="width:${shariaStat.pct}%"></i></div>
       <div class="pc">${shariaStat.pct}%</div>
-      <div class="hb-jump"><button type="button" data-k="lessons">📖 الدروس</button><button type="button" data-k="quiz">🎯 اختبار</button><button type="button" data-k="wrong">❌ أخطائي</button></div>
+      <div class="hb-jump"><button type="button" data-k="lessons">🎯 الكويزات</button><button type="button" data-k="quiz">🏆 اختبار شامل</button><button type="button" data-k="wrong">❌ أخطائي</button></div>
     </div>
   </div>
   ${soonSubjects()}

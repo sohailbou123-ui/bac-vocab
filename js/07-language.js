@@ -26,7 +26,7 @@ function renderLangPicker(el){
     en:{ title:'English', sub:'الإنجليزية', desc:'الأخلاق في العمل، السلامة، الفلك، المشاعر، الحضارات', units:['business','safety','astronomy','feelings','civ'] },
     fr:{ title:'Français', sub:'الفرنسية', desc:'Projet 01 — النص التاريخي', units:['french'] }
   };
-  const shariaStat = window.shariaStat ? window.shariaStat() : {lessons:0,total:0,known:0,pct:0};
+  const shariaStat = window.shariaStat ? window.shariaStat() : {quizzes:0,total:0,known:0,pct:0};
   el.innerHTML = `
     <div class="sec-title" style="justify-content:center;font-size:19px;margin-top:6px">📚 اختر المادة <small>تقدر تغيّرها بأي وقت</small></div>
     <div class="landing-grid lang-grid">
@@ -44,7 +44,7 @@ function renderLangPicker(el){
       </div>
       <div class="unit-card" role="button" tabindex="0" id="openSharia" aria-label="الشريعة">
         <div class="icon" style="font-size:54px;line-height:60px">🕌</div><div class="name">الشريعة</div><div class="sub">مادة جديدة</div>
-        <div class="desc">دروس العلوم الإسلامية كاملة مع كويز لكل درس</div><div class="count">${shariaStat.lessons} درسًا · ${shariaStat.total} سؤالًا</div>
+        <div class="desc">أسئلة العلوم الإسلامية — كويز لكل درس واختبار شامل</div><div class="count">${shariaStat.quizzes} كويز · ${shariaStat.total} سؤالًا</div>
         <div class="bar"><i style="width:${shariaStat.pct}%"></i></div><div class="mini">📈 ${shariaStat.pct}% متقن · ${shariaStat.known}/${shariaStat.total} سؤال</div>
       </div>
     </div>
