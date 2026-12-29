@@ -2,7 +2,7 @@
 (function(){
 const D = window.AR_DATA || { quizzes: [] };
 const SECS = [
-  { id:'img', ic:'🎨', t:'الصور البيانية', sub:'تشبيه · استعارة · كناية · مجاز', c:'#e07a1f' },
+  { id:'img', ic:'🎨', t:'الصور البيانية', sub:'كلّها مخلوطة: ما نوع الصورة؟', c:'#e07a1f' },
   { id:'bad', ic:'✨', t:'المحسّنات البديعية', sub:'جناس · سجع · طباق · مقابلة · اقتباس', c:'#1f9d8b' },
   { id:'txt', ic:'📜', t:'أسئلة المقاطع', sub:'اقرأ المقطع ثم أجب عن أسئلته', c:'#8e5bd6' },
   { id:'sty', ic:'📣', t:'الأساليب', sub:'خبري وإنشائي وأغراضهما البلاغية', c:'#d6456b' },
@@ -13,8 +13,12 @@ const secQuizzes = sec => ALL.filter(L => L.sec === sec);
 
 /* ---------- بنك الأسئلة ---------- */
 const QS = [];
-/* p = المقطع · c = الجواب الصحيح · w = الخيارات الخاطئة · e = التوضيح */
-ALL.forEach(L => L.q.forEach((r, i) => QS.push({ id: r[4] || L.id + '-' + (i + 1), l: L.id, sec: L.sec, t: L.t, p: r[0] || L.p || '', q: r[1], c: r[2][0], w: r[2].slice(1), e: r[3] })));
+/* الأنواع الستّة تظهر كلّها دائمًا وبنفس الترتيب، فلا يُعرف الجواب بالاستثناء */
+const TYPES = ['تشبيه', 'استعارة مكنية', 'استعارة تصريحية', 'كناية', 'مجاز مرسل', 'مجاز عقلي'];
+/* p = المقطع · c = الجواب الصحيح · w = الخيارات الخاطئة · e = التوضيح · k = النوع الدقيق للصورة */
+ALL.forEach(L => L.q.forEach((r, i) => QS.push(L.mix
+  ? { id: L.id + '-' + (i + 1), l: L.id, sec: L.sec, t: L.t, p: r[0], q: r[1].endsWith('كلّه') || r[1].endsWith('كلّها') ? 'ما نوع الصورة البيانية في ' + r[1] + '؟' : 'ما نوع الصورة في «' + r[1] + '»؟', c: TYPES[r[2]], k: r[3], e: r[4] }
+  : { id: r[4] || L.id + '-' + (i + 1), l: L.id, sec: L.sec, t: L.t, p: r[0] || L.p || '', q: r[1], c: r[2][0], w: r[2].slice(1), e: r[3] })));
 
 const hx = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
 const shuf = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -89,6 +93,16 @@ function vSec(sec){
   AR.s = 'home'; AR.sec = sec; AR.q = null;
   const h = ARM(), qs = QS.filter(q => q.sec === sec);
   const wr = qs.filter(q => h.wrong.includes(q.id)).length;
+  if (sec === 'img') return put(
+    top('achoose', '↩ الأقسام', S.ic + ' ' + S.t) +
+    '<div class="ht-hero ar-hero" style="--ac:' + S.c + '"><div class="ht-hero-tx"><h2>ما نوع الصورة؟</h2>' +
+      '<p>' + qs.length + ' صورة مخلوطة: تشبيه، استعارة، كناية، مجاز. تختار النوع، ثم يظهر لك شرح خفيف.</p></div>' + ring(pctOf(known(qs), qs.length)) + '</div>' +
+    '<div class="ar-quick">' +
+      '<button type="button" class="ht-btn yes ar-qbtn" data-act="asecquiz" data-v="img" data-n="15">▶ ابدأ: 15 صورة</button>' +
+      '<button type="button" class="ht-btn ar-qbtn" data-act="asecquiz" data-v="img" data-n="30">🔥 تحدّي 30 صورة</button>' +
+      (wr ? '<button type="button" class="ht-btn ar-qbtn ghost" data-act="awrong" data-v="img">❌ صور أخطأت فيها (' + wr + ')</button>' : '') +
+    '</div>'
+  );
   const row = L => {
     const lq = QS.filter(q => q.l === L.id), lp = pctOf(known(lq), lq.length);
     return '<button type="button" class="ar-lrow" data-act="aquiz" data-v="' + L.id + '">' +
@@ -123,19 +137,19 @@ function scopeTitle(sc){
   if (sc.t === 'wrong') return 'مراجعة أخطائي';
   return 'اختبار شامل';
 }
-function scopeKey(sc){ return sc.t === 'lesson' ? 'L:' + sc.l : sc.t === 'sec' ? 'S:' + sc.sec : sc.t === 'wrong' ? 'W' + (sc.sec || '') : 'ALL'; }
+function scopeKey(sc){ return sc.t === 'lesson' ? 'L:' + sc.l : sc.t === 'sec' ? 'S:' + sc.sec + (sc.n || '') : sc.t === 'wrong' ? 'W' + (sc.sec || '') : 'ALL'; }
 function weakPick(arr, n){
   return arr.map(q => [qlv(q.id) * 1.4 + Math.random() * 1.5, q]).sort((a, b) => a[0] - b[0]).slice(0, n).map(x => x[1]);
 }
 function arStart(scope){
   let items;
   if (scope.t === 'lesson') items = QS.filter(q => q.l === scope.l);
-  else if (scope.t === 'sec') items = weakPick(QS.filter(q => q.sec === scope.sec), 15);
+  else if (scope.t === 'sec') items = weakPick(QS.filter(q => q.sec === scope.sec), scope.n || 15);
   else if (scope.t === 'all') items = weakPick(QS, 25);
   else if (scope.t === 'wrong') items = QS.filter(q => ARM().wrong.includes(q.id) && (!scope.sec || q.sec === scope.sec));
   if (!items || !items.length) { toast('ما كاينش أسئلة للمراجعة — حلّ كويز أول'); return; }
   if (scope.t === 'wrong') items = shuf(items);
-  AR.q = { scope: Object.assign({}, scope), items: items.map(q => Object.assign({}, q, { opts: shuf([q.c, ...q.w]) })), i: 0, score: 0, miss: [], lock: false, pick: -1, ok: false };
+  AR.q = { scope: Object.assign({}, scope), items: items.map(q => Object.assign({}, q, { opts: q.k ? TYPES : shuf([q.c, ...q.w]) })), i: 0, score: 0, miss: [], lock: false, pick: -1, ok: false };
   AR.s = 'quiz';
   vQuiz();
   try { window.scrollTo({ top: 0 }); } catch (e) {}
@@ -152,7 +166,7 @@ function vQuiz(){
   const exp = g.lock
     ? '<div class="ar-exp ' + (g.ok ? 'good' : 'bad') + '">' +
         '<b>' + (g.ok ? '✓ إجابة صحيحة!' : '✕ إجابة خاطئة') + '</b>' +
-        (g.ok ? '' : '<p><b>الصحيح:</b> ' + hx(q.c) + '</p>') +
+        (q.k ? '<p class="ar-kind">🎨 ' + hx(q.k) + '</p>' : g.ok ? '' : '<p><b>الصحيح:</b> ' + hx(q.c) + '</p>') +
         (q.e !== q.c ? '<p>' + hx(q.e) + '</p>' : '') +
         '<button type="button" class="ht-btn yes ar-next" data-act="anext">' + (g.i >= n - 1 ? '🏁 النتيجة' : 'التالي ←') + '</button>' +
       '</div>'
@@ -162,10 +176,10 @@ function vQuiz(){
     '<div class="ar-qhead"><span>السؤال ' + (g.i + 1) + ' / ' + n + '</span>' +
       (best ? '<b>أفضل نتيجة: ' + best.score + '/' + best.n + ' (' + best.pct + '%)</b>' : '') + '</div>' +
     '<div class="ht-prog"><i style="width:' + Math.round(g.i / n * 100) + '%"></i></div>' +
-    '<div class="ar-qcard"><span class="ar-qtag">' + hx(q.t) + '</span>' + passage(q.p) +
+    '<div class="ar-qcard">' + (g.lock || g.scope.t === 'lesson' ? '<span class="ar-qtag">' + hx(q.t) + '</span>' : '') + passage(q.p) +
       '<div class="ht-q ar-q">' + hx(q.q) + '</div>' +
-      '<div class="ht-opts ar-opts">' + opts + '</div>' + exp + '</div>' +
-    '<p class="ar-kbd">💡 على الحاسوب: الأرقام 1-4 للاختيار · Enter للسؤال التالي</p>'
+      '<div class="ht-opts ar-opts' + (q.k ? ' six' : '') + '">' + opts + '</div>' + exp + '</div>' +
+    '<p class="ar-kbd">💡 على الحاسوب: الأرقام للاختيار · Enter للسؤال التالي</p>'
   );
 }
 function arNext(){
@@ -222,7 +236,7 @@ function onClick(e){
     case 'achoose': vChoose(); break;
     case 'asec': vSec(v); try { window.scrollTo({ top: 0 }); } catch (er) {} break;
     case 'aquiz': { const L = BY[v]; if (L) { AR.sec = L.sec; arStart({ t: 'lesson', l: L.id, sec: L.sec }); } break; }
-    case 'asecquiz': { const S = SECS.find(x => x.id === v); if (S) arStart({ t: 'sec', sec: v }); break; }
+    case 'asecquiz': { const S = SECS.find(x => x.id === v); if (S) arStart({ t: 'sec', sec: v, n: +b.dataset.n || 0 }); break; }
     case 'aall': arStart({ t: 'all' }); break;
     case 'awrong': arStart({ t: 'wrong', sec: v || null }); break;
     case 'aans': {
@@ -230,7 +244,7 @@ function onClick(e){
       const ix = +v; const q = g.items[g.i];
       const ok = q.opts[ix] === q.c;
       g.lock = true; g.pick = ix; g.ok = ok;
-      if (ok) g.score++; else g.miss.push({ p: q.p, q: q.q, a: q.c, given: q.opts[ix] });
+      if (ok) g.score++; else g.miss.push({ p: q.p, q: q.q, a: q.k || q.c, given: q.opts[ix] });
       markQ(q, ok);
       vQuiz();
       break;
@@ -246,7 +260,7 @@ function onKey(e){
   if (tg.tagName === 'INPUT' || tg.tagName === 'TEXTAREA' || e.ctrlKey || e.metaKey || e.altKey) return;
   const g = AR.q;
   if (g.lock && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); arNext(); return; }
-  if (!g.lock && e.key >= '1' && e.key <= '4') {
+  if (!g.lock && e.key >= '1' && e.key <= '6') {
     const ix = +e.key - 1; const q = g.items[g.i];
     if (ix < q.opts.length) {
       const fake = { target: { closest: () => ({ dataset: { act: 'aans', v: String(ix) }, tagName: 'BUTTON' }) } };

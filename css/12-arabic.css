@@ -64,6 +64,8 @@
 .ar-miss .ar-pass{padding:9px 12px}
 .ar-miss .ar-pass p{font-size:14px}
 .ar-opts{gap:10px}
+.ar-opts.six{display:grid;grid-template-columns:1fr 1fr}
+.ar-exp .ar-kind{font:800 17px/1.7 'Tajawal',sans-serif}
 .ar-opt{width:100%;padding:13px 14px;border-radius:15px;font:600 14.5px/1.95 'Tajawal',sans-serif;align-items:flex-start;text-align:start}
 .ar-opt::before{margin-top:4px}
 .ar-opt.good{font-weight:800}
