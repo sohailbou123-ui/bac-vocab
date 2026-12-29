@@ -33,7 +33,7 @@ function renderLangPicker(el){
   };
   const shariaStat = window.shariaStat ? window.shariaStat() : {quizzes:0,total:0,known:0,pct:0};
   const geoStat = window.__GEO ? window.__GEO.stat() : {t:0,d:0,m:0,maps:0,pct:0};
-  const arStat = window.arStat ? window.arStat() : {lessons:0,total:0,known:0,pct:0,lit:0,bal:0};
+  const arStat = window.arStat ? window.arStat() : {total:0,known:0,pct:0};
   el.innerHTML = `
     <div class="sec-title" style="justify-content:center;font-size:19px;margin-top:6px">📚 اختر المادة <small>تقدر تغيّرها بأي وقت</small></div>
     <div class="landing-grid lang-grid">
@@ -61,7 +61,7 @@ function renderLangPicker(el){
       </div>
       <div class="unit-card" role="button" tabindex="0" id="openArabic" aria-label="اللغة العربية">
         <div class="icon" style="font-size:54px;line-height:60px">📖</div><div class="name">اللغة العربية</div><div class="sub">مادة جديدة</div>
-        <div class="desc">الأدب والبلاغة — دروس مبسّطة وأسئلة بكالوريا محلولة</div><div class="count">${arStat.lessons} درسًا · ${arStat.total} سؤالًا</div>
+        <div class="desc">صور بيانية ومحسّنات وأسئلة على مقاطع</div><div class="count">${arStat.total} سؤالًا تطبيقيًا</div>
         <div class="bar"><i style="width:${arStat.pct}%"></i></div><div class="mini">📈 ${arStat.pct}% متقن · ${arStat.known}/${arStat.total} سؤال</div>
       </div>
     </div>

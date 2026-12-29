@@ -1,4 +1,4 @@
-/* Jib El BAC — قسم اللغة العربية: الأدب + البلاغة */
+/* Jib El BAC — قسم اللغة العربية (أسئلة) */
 
 /* ===== الهوية اللونية ===== */
 .ar{--ar:#8e5bd6;--ar-soft:rgba(142,91,214,.12)}
@@ -33,71 +33,18 @@
 .ar-go{display:grid;place-items:center;flex:none;font:800 30px/1 'Tajawal',sans-serif;font-style:normal;color:var(--ac);transition:transform .25s}
 .ar-pick:hover .ar-go{transform:translateX(-5px)}
 
-/* ===== قائمة الدروس ===== */
+/* ===== قائمة الكويزات ===== */
 .ar-list{display:grid;gap:11px}
-.ar-lrow{display:flex;align-items:stretch;gap:8px;padding:10px;border:1.5px solid var(--line);border-radius:22px;background:var(--panel);box-shadow:var(--sh-sm);transition:border-color .2s,box-shadow .2s,transform .2s}
+.ar-lrow{width:100%;color:inherit;font-family:inherit;text-align:start;cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px;border:1.5px solid var(--line);border-radius:22px;background:var(--panel);box-shadow:var(--sh-sm);transition:border-color .2s,box-shadow .2s,transform .2s}
 .ar-lrow:hover{border-color:color-mix(in srgb,var(--ac,var(--primary)) 55%,var(--line));box-shadow:var(--sh-md)}
-.ar-lmain{flex:1;min-width:0;display:flex;align-items:flex-start;gap:12px;padding:6px;border:0;background:transparent;color:inherit;font-family:inherit;text-align:start;cursor:pointer}
 .ar-lic{display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:16px;font-size:24px;line-height:1;background:var(--primary-soft);color:var(--primary)}
 .ar-ltx{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
-.ar-ln{font:800 11.5px 'Tajawal',sans-serif;color:var(--primary);letter-spacing:.2px}
 .ar-ltx b{font:800 16.5px/1.5 'Tajawal',sans-serif;color:var(--ink)}
 .ar-ltx small{font:500 12.5px/1.75 'Tajawal',sans-serif;color:var(--ink-dim)}
 .ar-lbar{height:6px;margin-top:6px}
 .ar-lbar i{background:linear-gradient(90deg,var(--primary),var(--primary-2))}
 .ar-lmeta{font:600 11.5px 'Tajawal',sans-serif;color:var(--ink-faint)}
 .ar-lq{align-self:center;flex:none;white-space:nowrap;padding:9px 13px !important;font-size:12.5px !important}
-.ar-read{display:inline-block;margin-inline-start:4px;padding:1px 8px;border-radius:99px;background:var(--good-soft,#e6f7ee);color:var(--good,#159a5a);font:800 10.5px 'Tajawal',sans-serif;font-style:normal;vertical-align:middle}
-
-/* ===== صفحة قراءة الدرس ===== */
-.ar-doc{display:flex;flex-direction:column;gap:14px}
-.ar-doc-h{position:relative;overflow:hidden;padding:20px 20px 16px;border-radius:24px;background:var(--panel);border:1.5px solid var(--line);box-shadow:var(--sh-sm)}
-.ar-doc-h::before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:5px;background:linear-gradient(180deg,var(--ac,var(--primary)),color-mix(in srgb,var(--ac,var(--primary)) 55%,#000))}
-.ar-tag{display:inline-block;margin-bottom:8px;padding:4px 12px;border-radius:99px;background:var(--primary-soft);color:var(--primary);font:800 11.5px 'Tajawal',sans-serif}
-.ar-doc-h h2{margin:0 0 6px;font:800 21px/1.6 'Tajawal',sans-serif;color:var(--ink)}
-.ar-doc-sub{margin:0 0 8px;font:600 13.5px/1.8 'Tajawal',sans-serif;color:var(--ink-dim)}
-.ar-author{margin:0 0 10px;font:500 13px/1.9 'Tajawal',sans-serif;color:var(--ink-dim)}
-.ar-author b{color:var(--ink);font-weight:800}
-.ar-meta{display:flex;flex-wrap:wrap;gap:7px}
-.ar-meta span{padding:5px 11px;border-radius:99px;background:var(--panel-raised);border:1px solid var(--line-soft);font:600 12px/1.6 'Tajawal',sans-serif;color:var(--ink-dim)}
-.ar-meta b{color:var(--ink);font-weight:800}
-.ar-note{padding:14px 16px;border-radius:18px;background:var(--primary-soft);border:1.5px solid color-mix(in srgb,var(--primary) 35%,transparent)}
-.ar-note b,.ar-tip b,.ar-card h4{display:block;margin-bottom:6px;font:800 14px 'Tajawal',sans-serif;color:var(--ink)}
-.ar-note p,.ar-tip p{margin:0;font:600 14px/2 'Tajawal',sans-serif;color:var(--ink)}
-.ar-pts{display:grid;gap:12px}
-.ar-pt{padding:16px 16px 12px;border-radius:20px;background:var(--panel);border:1.5px solid var(--line);box-shadow:var(--sh-sm)}
-.ar-pt h4{display:flex;align-items:center;gap:9px;margin:0 0 10px;font:800 15.5px/1.7 'Tajawal',sans-serif;color:var(--ink)}
-.ar-ptn{display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--primary-2));color:var(--on-primary,#fff);font:800 13px 'Tajawal',sans-serif}
-.ar-pt ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
-.ar-pt li{position:relative;padding-inline-start:18px;font:500 14.5px/2 'Tajawal',sans-serif;color:var(--ink-dim)}
-.ar-pt li::before{content:"◆";position:absolute;inset-inline-start:0;top:1px;font-size:9px;line-height:2.4;color:var(--primary)}
-.ar-pt li b{color:var(--ink)}
-.ar-card{padding:14px 16px;border-radius:18px;background:var(--panel);border:1.5px solid var(--line)}
-.ar-card ul{margin:0;padding:0;list-style:none;display:grid;gap:7px}
-.ar-card li{position:relative;padding-inline-start:18px;font:500 14px/1.95 'Tajawal',sans-serif;color:var(--ink-dim)}
-.ar-card li::before{content:"◆";position:absolute;inset-inline-start:0;top:1px;font-size:9px;line-height:2.5;color:var(--good,#159a5a)}
-.ar-vals{border-color:color-mix(in srgb,var(--good,#159a5a) 35%,var(--line))}
-.ar-tip{padding:14px 16px;border-radius:18px;background:color-mix(in srgb,#e8a317 10%,var(--panel));border:1.5px solid color-mix(in srgb,#e8a317 38%,var(--line))}
-.ar-tip b{color:#b47200}
-[data-theme="dark"] .ar-tip b{color:#ffcf5c}
-
-/* ===== أسئلة الدرس (accordion) ===== */
-.ar-qa-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin-top:6px;padding:0 4px}
-.ar-qa-h b{font:800 16px 'Tajawal',sans-serif;color:var(--ink)}
-.ar-qa-h small{flex:1 1 100%;order:3;font:500 12px 'Tajawal',sans-serif;color:var(--ink-faint)}
-.ar-qas{display:grid;gap:9px}
-.ar-qa{border:1.5px solid var(--line);border-radius:16px;background:var(--panel);box-shadow:var(--sh-sm);overflow:hidden;transition:border-color .2s}
-.ar-qa[open]{border-color:color-mix(in srgb,var(--primary) 55%,var(--line))}
-.ar-qa summary{display:flex;align-items:flex-start;gap:10px;padding:13px 14px;cursor:pointer;list-style:none;font:700 14.5px/1.9 'Tajawal',sans-serif;color:var(--ink);touch-action:manipulation}
-.ar-qa summary::-webkit-details-marker{display:none}
-.ar-qa summary::after{content:"▾";margin-inline-start:auto;flex:none;color:var(--primary);font-size:15px;line-height:2;transition:transform .2s}
-.ar-qa[open] summary::after{transform:rotate(180deg)}
-.ar-qn{flex:none;display:inline-grid;place-items:center;min-width:32px;height:26px;padding:0 8px;border-radius:99px;background:var(--primary-soft);color:var(--primary);font:800 11.5px 'Tajawal',sans-serif}
-.ar-ans{padding:12px 14px 14px;border-top:1px dashed var(--line);font:600 14.5px/2.05 'Tajawal',sans-serif;color:var(--ink);background:color-mix(in srgb,var(--primary) 5%,var(--panel))}
-.ar-quizcta{margin:6px 0 0}
-.ar-quizcta .ht-btn{width:100%;border-radius:16px;padding:15px}
-.ar-pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:9px;margin-top:4px}
-.ar-pn .ht-mini{flex:1 1 200px;justify-content:center;text-align:center;font-size:12.5px;padding:11px 12px;border-radius:14px}
 
 /* ===== الكويز ===== */
 .ar-score{font:800 12.5px 'Tajawal',sans-serif;color:var(--primary) !important;white-space:nowrap}
@@ -109,6 +56,13 @@
 .ar-qtag{display:inline-block;margin:0 4px 10px;padding:4px 11px;border-radius:99px;background:var(--primary-soft);color:var(--primary);font:800 11.5px 'Tajawal',sans-serif}
 .ar-q.ht-q{text-align:start;padding:16px 16px 18px;margin-bottom:14px;border-radius:18px;position:relative;font:800 17px/2 'Tajawal',sans-serif;color:var(--ink)}
 .ar-q.ht-q::before{inset-inline:16px;height:4px}
+/* المقطع أو البيت فوق السؤال */
+.ar-pass{margin:0 0 12px;padding:14px 16px;border-radius:18px;background:color-mix(in srgb,#e8a317 9%,var(--panel));border:1.5px solid color-mix(in srgb,#e8a317 32%,var(--line))}
+.ar-pass p{margin:0;font:700 17px/2.1 'Tajawal',sans-serif;color:var(--ink)}
+.ar-pass .v{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;text-align:center}
+.ar-pass cite{display:block;margin-top:6px;font:600 12px 'Tajawal',sans-serif;font-style:normal;color:var(--ink-dim);text-align:end}
+.ar-miss .ar-pass{padding:9px 12px}
+.ar-miss .ar-pass p{font-size:14px}
 .ar-opts{gap:10px}
 .ar-opt{width:100%;padding:13px 14px;border-radius:15px;font:600 14.5px/1.95 'Tajawal',sans-serif;align-items:flex-start;text-align:start}
 .ar-opt::before{margin-top:4px}
@@ -136,16 +90,6 @@
 .ar-miss li b{display:block;color:var(--good,#128a50);white-space:normal !important;margin-top:3px}
 .ar-perfect{padding:12px;border-radius:16px;background:var(--good-soft,#e9f9f0);color:var(--good,#128a50) !important;font-weight:800 !important}
 
-/* ===== البحث ===== */
-.ar-search{position:sticky;top:56px;z-index:5;padding:4px 0 10px;background:var(--bg)}
-.ar-inp{width:100%;padding:14px 18px;border-radius:99px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font:600 15px 'Tajawal',sans-serif;box-shadow:var(--sh-sm);outline:none;box-sizing:border-box}
-.ar-inp:focus{border-color:var(--primary);box-shadow:0 0 0 4px var(--primary-soft)}
-.ar-hits{margin:4px 6px 10px;font:700 12.5px 'Tajawal',sans-serif;color:var(--ink-faint)}
-.ar-hit{display:flex;align-items:flex-start;gap:12px;width:100%;margin-bottom:10px;padding:13px 14px;border-radius:20px;border:1.5px solid var(--line);background:var(--panel);box-shadow:var(--sh-sm);color:inherit;font-family:inherit;text-align:start;cursor:pointer;transition:transform .2s,border-color .2s}
-.ar-hit:hover{transform:translateY(-2px);border-color:var(--primary)}
-.ar-empty{padding:26px 16px;text-align:center;font:600 14px/2 'Tajawal',sans-serif;color:var(--ink-dim);border:1.5px dashed var(--line);border-radius:20px;background:var(--panel)}
-.ar-empty .ht-chip{margin:6px 3px 0}
-
 /* ===== الليل ===== */
 [data-theme="dark"] .ar-lic{background:rgba(142,91,214,.2)}
 [data-theme="dark"] .ar-exp.good{background:rgba(18,138,80,.16)}
@@ -153,31 +97,22 @@
 
 /* ===== الجوال ===== */
 @media(max-width:640px){
+  .ar-pass .v{grid-template-columns:1fr}
+  .ar-pass .v span:last-child{padding-inline-start:28px}
+  .ar-pass .v+.v{margin-top:6px;padding-top:6px;border-top:1px dashed var(--line)}
   .ar-hero{padding:18px 15px;border-radius:22px;gap:12px}
   .ar-hero h2{font-size:18px}
   .ar-hero p{font-size:12.5px}
   .ar-hero .ht-ring{width:72px;height:72px}
   .ar-hero .ht-ring span{font-size:15px}
-  .ar-lrow{padding:8px;border-radius:19px;gap:4px;flex-wrap:wrap}
-  .ar-lmain{padding:4px;gap:10px}
+  .ar-lrow{padding:11px;border-radius:19px;gap:10px}
   .ar-lic{width:42px;height:42px;border-radius:14px;font-size:21px}
   .ar-ltx b{font-size:15px}
   .ar-ltx small{font-size:12px}
-  .ar-lq{width:100%;padding:11px !important;font-size:13px !important;border-radius:14px}
-  .ar-doc-h{padding:16px 15px 14px;border-radius:20px}
-  .ar-doc-h h2{font-size:18px}
-  .ar-pt{padding:14px 13px 10px;border-radius:18px}
-  .ar-pt h4{font-size:14.5px}
-  .ar-pt li,.ar-card li,.ar-ans{font-size:13.5px;line-height:2}
-  .ar-qa summary{font-size:13.5px;padding:12px}
   .ar-q.ht-q{font-size:15px;padding:14px;line-height:1.95}
   .ar-opt{font-size:13.5px;padding:12px;gap:9px}
   .ar-opt::before{width:26px !important;height:26px !important;font-size:12.5px !important}
   .ar-qcard{padding:12px 10px 12px;border-radius:20px}
   .ar-res .big{font-size:66px}
   .ar-qbtn{flex:1 1 100%}
-  .ar-search{top:48px}
-  .ar-qa-h .ht-mini{width:100%}
-  .ar-pn{flex-direction:column}
-  .ar-pn .ht-mini{flex:1 1 auto;width:100%}
 }
