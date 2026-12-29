@@ -10,7 +10,7 @@ function open_(){ if(ov.classList.contains('on')) return; last=document.activeEl
 /* نسجّل المشاهدة عند الإغلاق لا عند الظهور: الصفحة تُعاد تلقائيًا عند كل تحديث للموقع فيضيع الإشعار */
 function close_(){ try{ localStorage.setItem(KEY,NEWS_ID); }catch(e){} ov.classList.remove('on'); if(last&&last.focus)try{last.focus();}catch(e){} }
 document.getElementById('newsClose').onclick=close_;
-document.getElementById('newsJoin').addEventListener('click',close_);
+var ch=document.getElementById('newsCh'); ch.innerHTML=channelCard(); ch.addEventListener('click',close_);
 ov.addEventListener('click',function(e){
   if(e.target===ov) return close_();
   var b=e.target.closest('[data-new]'); if(!b) return;

@@ -25,8 +25,8 @@ document.addEventListener('click',e=>{
 function channelCard(){
   return `<a class="ch-card" href="${CHANNEL}" target="_blank" rel="noopener">
     <span class="ch-ic">${SOCIALS[0].svg}</span>
-    <span class="ch-tx"><b>انضمّ إلى قناة الموقع</b><small>اقترح أفكارك، ناقش معنا، وادعم الموقع</small><bdi dir="ltr">${CHANNEL.replace('https://','')}</bdi></span>
-    <span class="ch-go">انضمّ الآن</span></a>`;
+    <span class="ch-tx"><b>قناتنا على تيليجرام</b><small>أفكارك ونقاشك ودعمك</small><bdi dir="ltr">${CHANNEL.replace('https://','')}</bdi></span>
+    <span class="ch-go">انضمّ</span></a>`;
 }
 function feedbackCard(){
   return `<a class="fb-card" href="https://t.me/slam3likm" target="_blank" rel="noopener">
