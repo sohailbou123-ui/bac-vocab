@@ -53,21 +53,60 @@ const GMAPS=(window.GEO_MAPS||[]).map(m=>{
 });
 const MBA={}; GMAPS.forEach(m=>MBA[m.id]=m);
 function mapCountries(m){ return m.members.map(x=>x.iso); }
+
+/* أكبر كتلة يابسة للدولة (يتجاهل الجزر البعيدة مثل غويانا أو ألاسكا) */
+const FBOX={};
+function focusBox(iso){
+  if(FBOX[iso]) return FBOX[iso];
+  const c=WC[iso]; if(!c||!c.p||!c.p.length) return null;
+  let best=null;
+  c.p.forEach(poly=>{
+    let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9,n=0;
+    poly.forEach(ring=>ring.forEach(pt=>{ const p=PROJ(pt[0],pt[1]); if(p[0]<x0)x0=p[0]; if(p[0]>x1)x1=p[0]; if(p[1]<y0)y0=p[1]; if(p[1]>y1)y1=p[1]; n++; }));
+    const area=(x1-x0)*(y1-y0), score=area*Math.log2(n+2);
+    if(!best||score>best.score) best={x0,y0,x1,y1,area,score,cx:(x0+x1)/2,cy:(y0+y1)/2};
+  });
+  FBOX[iso]=best; return best;
+}
+/* تقريب الخريطة على دولة معينة مع الحفاظ على نسبة أبعاد الخريطة الأصلية */
+function zoomFor(m, iso, minW, minH){
+  const base=m.vb, b=focusBox(iso); if(!b) return base;
+  const ar=base[2]/base[3], bw=b.x1-b.x0, bh=b.y1-b.y0;
+  let w=Math.max(bw*2.8+10, minW), h=Math.max(bh*2.8+10, minH);
+  if(w/h<ar) w=h*ar; else h=w/ar;
+  if(w>=base[2]||h>=base[3]) return base;
+  const x=Math.max(base[0], Math.min(b.cx-w/2, base[0]+base[2]-w));
+  const y=Math.max(base[1], Math.min(b.cy-h/2, base[1]+base[3]-h));
+  return [x,y,w,h];
+}
 function svgMap(m,opt){
-  opt=opt||{}; const vb=m.vb, sel=opt.sel||{}, done=opt.done||{}, mark=opt.mark||{};
+  opt=opt||{}; const sel=opt.sel||{}, done=opt.done||{}, mark=opt.mark||{};
+  const focus=opt.focus||null;
+  const vb=focus?zoomFor(m,focus,opt.focusMinW||44,opt.focusMinH||34):m.vb;
+  /* خطوط الشبكة (كل 10 درجات طول/عرض على الإسقاط) */
+  let grid='';
+  for(let gx=100;gx<1000;gx+=100){ if(gx>vb[0]&&gx<vb[0]+vb[2]) grid+='<line x1="'+gx+'" y1="'+vb[1]+'" x2="'+gx+'" y2="'+(vb[1]+vb[3])+'"/>'; }
+  for(let gy=50;gy<500;gy+=50){ if(gy>vb[1]&&gy<vb[1]+vb[3]) grid+='<line x1="'+vb[0]+'" y1="'+gy+'" x2="'+(vb[0]+vb[2])+'" y2="'+gy+'"/>'; }
   let shapes='';
   for(const iso in CPATH){
-    let fill='#e7edf3', cls='gm-c';
-    if(iso==='ESH'||iso==='ATA'){}
-    if(m.gOf[iso]!=null){ const g=m.groups[m.gOf[iso]]; fill=(opt.learn||sel[iso]||done[iso])?g.c:'#cfd8e3'; cls+=' gm-ok'; }
+    let fill='#f2efe2', cls='gm-c';
+    if(m.gOf[iso]!=null){ const g=m.groups[m.gOf[iso]]; fill=(opt.learn||sel[iso]||done[iso])?g.c:'#a8c4dc'; cls+=' gm-ok'; }
     if(mark[iso]==='good'){fill='#2e9e6b';cls+=' gm-good';}
-    if(mark[iso]==='bad'){fill='#d64545';cls+=' gm-bad';}
+    if(mark[iso]==='bad'){fill='#e04545';cls+=' gm-bad';}
     if(mark[iso]==='miss'){fill='#f0a33a';cls+=' gm-miss';}
+    if(sel[iso]){cls+=' gm-sel';}
     if(opt.target===iso){cls+=' gm-target';}
     shapes+='<path class="'+cls+'" data-iso="'+iso+'" fill="'+fill+'" d="'+CPATH[iso]+'"'+(opt.click?' data-mc="1"':'')+'></path>';
   }
-  const labels=opt.labels?'<g class="gm-labs">'+m.members.filter(mm=>opt.labels[mm.iso]||opt.labels===true).map(mm=>{const p=PROJ(0,0);return '';}).join('')+'</g>':'';
-  return '<svg class="gm-svg" viewBox="'+vb.join(' ')+'" preserveAspectRatio="xMidYMid meet" role="img" aria-label="'+hx(m.t)+'">'+shapes+labels+'</svg>';
+  /* حلقة نبض حول الدولة المطلوبة/المختارة */
+  let pin='';
+  const fo=focus?focusBox(focus):null;
+  if(fo){
+    const R=Math.max(vb[2]*0.032, 1.1).toFixed(2);
+    pin='<g class="gm-pin" pointer-events="none"><circle class="gm-halo" cx="'+fo.cx.toFixed(1)+'" cy="'+fo.cy.toFixed(1)+'" r="'+R+'"/><circle class="gm-ring" cx="'+fo.cx.toFixed(1)+'" cy="'+fo.cy.toFixed(1)+'" r="'+R+'"/></g>';
+  }
+  return '<svg class="gm-svg'+(focus?' gm-zoomed':'')+'" viewBox="'+vb.map(v=>Math.round(v*10)/10).join(' ')+'" preserveAspectRatio="xMidYMid meet" role="img" aria-label="'+hx(m.t)+'">'+
+    '<g class="gm-grat">'+grid+'</g>'+shapes+pin+'</svg>';
 }
 const flag=iso=>{const c=WC[iso];return c?hx(c.ar||c.n):iso;};
 /* ---------- أدوات مشتركة ---------- */
@@ -549,7 +588,7 @@ function vMLearn(){
   const info=s.sel?(()=>{const mm=m.members.find(x=>x.iso===s.sel); if(!mm) return ''; const g=m.groups[mm.gi]; return '<div class="gm-info"><b>'+hx(mm.n)+'</b><span class="gm-pill" style="background:'+g.c+'">'+hx(g.n)+'</span><span class="gm-lv">'+dotsM(mm.iso)+'</span><span class="gm-acts"><button type="button" class="ht-mini yes" data-act="mlknow" data-v="'+mm.iso+'">✔ حفظتها</button><button type="button" class="ht-mini" data-act="mlno" data-v="'+mm.iso+'">✘ لم أحفظها</button></span></div>';})():'<div class="gm-info"><span>اضغط على أي دولة على الخريطة لتعرف اسمها ومجموعتها.</span></div>';
   put(mtop('🗺️ '+hx(m.t),'<button type="button" class="ht-mini" data-act="mquiz" data-v="'+m.id+'">🎯 اختبرني</button>')+
     '<div class="gm-legs gm-legs-top">'+m.groups.map(g=>'<span class="gm-leg"><i style="background:'+g.c+'"></i>'+hx(g.n)+'</span>').join('')+'</div>'+
-    '<div class="gm-wrap">'+svgMap(m,{learn:true,sel:s.sel?{[s.sel]:true}:{},click:true})+'</div>'+info);
+    '<div class="gm-wrap">'+svgMap(m,{learn:true,sel:s.sel?{[s.sel]:true}:{},click:true,focus:s.sel||null,focusMinW:30,focusMinH:22})+'</div>'+info);
 }
 function mLearnTap(iso){
   const s=G.ml; if(!s||!s.m)return; if(!WC[iso])return;
@@ -596,8 +635,8 @@ function vMQuiz(){
   put(mtop('🔎 ما هذه الدولة؟','<button type="button" class="ht-mini" data-act="mchoose" data-v="'+m.id+'">↩ الأوضاع</button>')+
     '<div class="ht-note">السؤال '+(q.i+1)+' / '+q.items.length+' · النقاط '+q.score+'</div><div class="ht-prog"><i style="width:'+(q.i/q.items.length*100)+'%"></i></div>'+
     '<div class="ht-q"><small>ما اسم الدولة الملوّنة على الخريطة؟</small></div>'+
-    '<div class="gm-wrap gm-wrap-sm">'+svgMap(m,{target:it.iso,learn:false})+'</div>'+
-    '<div class="ht-opts">'+opts.map(o=>'<button type="button" class="ht-opt" data-act="mqa" data-v="'+o.iso+'">'+hx(o.n)+'</button>').join('')+'</div>');
+    '<div class="gm-wrap">'+svgMap(m,{target:it.iso,learn:false,focus:it.iso,focusMinW:16,focusMinH:12})+'</div>'+
+    '<div class="ht-opts gm-two">'+opts.map(o=>'<button type="button" class="ht-opt" data-act="mqa" data-v="'+o.iso+'">'+hx(o.n)+'</button>').join('')+'</div>');
 }
 function mStartOpts(m,it){
   const out=[it]; const seen=new Set([it.iso]);
