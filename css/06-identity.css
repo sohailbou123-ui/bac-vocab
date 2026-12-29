@@ -153,3 +153,10 @@ button.rk:focus-visible{ outline:3px solid #ff9a1f; outline-offset:2px; }
 .sd-logo .sd-pill{font:800 11px 'Tajawal',sans-serif;letter-spacing:0;background:#fff;color:#14171f;border-radius:99px;padding:2px 10px}
 .sd-logo .sd-cr{margin-top:10px;font-size:11px;color:var(--ink-dim)}
 .sd-logo .sd-cr b{display:inline;font:800 11px 'Tajawal',sans-serif;color:var(--ink)}
+
+/* دعوة القناة داخل نافذة الجديد */
+.nw-ch{margin:14px 18px 0;padding:14px;border-radius:18px;border:1.5px solid color-mix(in srgb,#229ED9 45%,var(--line));background:color-mix(in srgb,#229ED9 12%,var(--panel))}
+.nw-ch b{font-size:16px;color:var(--ink)}
+.nw-ch p{margin:4px 0 12px;font-size:14px;line-height:1.8;color:var(--ink-dim)}
+.nw-join{display:block;padding:12px;border-radius:14px;background:#1b7fb0;color:#fff;font-weight:800;font-size:16px;text-decoration:none}
+.nw-join:focus-visible{outline:3px solid #ff9a1f;outline-offset:2px}
