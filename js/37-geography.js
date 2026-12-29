@@ -725,8 +725,16 @@ function vMQuiz(){
     '<div class="ht-opts gm-two">'+opts.map(o=>{ let cl='ht-opt'; if(judged){ if(o.iso===it.iso)cl+=' good'; else if(o.iso===q.pick)cl+=' bad'; } return '<button type="button" class="'+cl+'" data-act="mqa" data-v="'+o.iso+'"'+(judged?' disabled':'')+'>'+hx(o.n)+'</button>'; }).join('')+'</div>');
 }
 function mStartOpts(m,it){
-  const out=[it]; const seen=new Set([it.iso]);
-  for(const x of shuf(m.members)){ if(seen.has(x.iso)||x.n===it.n)continue; seen.add(x.iso); out.push(x); if(out.length>=4)break; }
+  const out=[it], seen=new Set([it.iso]);
+  const b=focusBox(it.iso);
+  let pool=m.members.filter(x=>x.iso!==it.iso&&x.n!==it.n);
+  if(b&&pool.length){
+    pool=pool.map(x=>{ const fb=focusBox(x.iso); return {x,d:fb?Math.hypot(fb.cx-b.cx,fb.cy-b.cy):1e9}; })
+      .sort((a,b)=>a.d-b.d).slice(0,Math.min(10,pool.length)).map(o=>o.x);
+    pool=shuf(pool);
+  } else pool=shuf(pool);
+  for(const x of pool){ if(seen.has(x.iso)||x.n===it.n)continue; seen.add(x.iso); out.push(x); if(out.length>=4)break; }
+  for(const x of shuf(m.members)){ if(out.length>=4)break; if(seen.has(x.iso)||x.n===it.n)continue; seen.add(x.iso); out.push(x); }
   return shuf(out);
 }
 function mFindTap(iso){
