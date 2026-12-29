@@ -41,6 +41,7 @@ function renderWelcome(el){
       </div>
     </div>
   </section>
+  ${channelCard()}
   <div class="hb-sec" id="wlSubjects"><b>📚 اختر مادتك</b><small>تقدر تبدّلها بأي وقت</small></div>
   <div class="hb-units hb-subjects">
     ${langCard('en','English',`5 وحدات · ${nEn} مصطلح`,mp('en'),['business','safety','astronomy','feelings','civ'])}
