@@ -55,17 +55,17 @@ function showFloatingFeedback(text, type){
   el.textContent = text;
   el.setAttribute('role','status');
   el.style.cssText = `
-    position:fixed;left:50%;bottom:22px;transform:translate(-50%,0);
+    position:fixed;left:50%;bottom:calc(22px + var(--fb-b,0px));transform:translate(-50%,0);
     font-family:'Tajawal',sans-serif;font-size:14px;font-weight:700;
     max-width:min(88vw,360px);width:max-content;text-align:center;
     line-height:1.4;word-break:break-word;color:var(--ink);
     background:${type==='good'?'var(--good-soft)':'var(--pink-soft)'};
     padding:10px 18px;border-radius:10px;
     border:2px solid ${type==='good'?'var(--good)':'var(--pink)'};
-    box-shadow:2px 2px 0 0 var(--line);z-index:999;pointer-events:none;
-    animation:floatUp .9s ease forwards;`;
+    box-shadow:2px 2px 0 0 var(--line);z-index:9999;pointer-events:none;
+    animation:floatUp 2.2s ease forwards;`;
   document.body.appendChild(el);
-  setTimeout(()=>el.remove(), 900);
+  setTimeout(()=>el.remove(), 2200);
 }
 function confetti(){
   if(document.documentElement.classList.contains('lite')) return;

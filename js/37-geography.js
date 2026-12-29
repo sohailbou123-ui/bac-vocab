@@ -101,7 +101,7 @@ function vChoose(){
   const card=(k,ic,t,d,cnt,pct)=>
     '<button type="button" class="ht-pick" data-act="gopen" data-v="'+k+'"><span class="ic">'+ic+'</span><span class="tx"><b>'+t+'</b><small>'+d+'</small><small class="gp-meta">'+cnt+' · متقن '+pct+'%</small><span class="gp-bar"><i style="width:'+pct+'%"></i></span></span></button>';
   put('<div class="ht-top"><button type="button" class="ht-back" data-act="back">↩ اختيار المادة</button><b>🗺️ الجغرافيا</b><span></span></div>'+
-    '<div class="ht-choose-h"><h2>الجغرافيا — بكالوريا</h2><p>مصطلحات الوحدات الثلاث، التواريخ، وخرائط الكتاب. '+st.known+' / '+(st.t+st.d+st.m)+' معلومة محفوظة.</p></div>'+
+    '<div class="ht-choose-h"><h2>الجغرافيا — بكالوريا</h2><p>مصطلحات الوحدات الثلاث، تواريخ البكالوريا، وخرائط الكتاب التفاعلية. محفوظ: '+st.known+' من '+(st.t+st.d+st.m)+' معلومة.</p></div>'+
     '<div class="ht-choose">'+
     card('dates','📅','التواريخ','الأحداث والتواريخ المفتاحية للوحدات الثلاث',st.d+' تاريخًا',pctOf(st.knownD,st.d))+
     card('terms','📖','المصطلحات','تعريفات مصطلحات الوحدات الثلاث',st.t+' مصطلحًا',pctOf(st.knownT,st.t))+
@@ -112,6 +112,7 @@ window.__GEO={terms:TE,dates:E,maps:GMAPS,stat:geoStat,lvT:lvT,lvD:lvD,lvM:lvM,s
 window.openGeo=function(){ G.s='choose'; clr(); ST.view='geo'; render(); window.scrollTo({top:0}); };
 window.openGeoAt=function(k){ openGeo(); try{ ({dates:vDHome,terms:vTHome,maps:vMHome})[k](); }catch(e){} };
 window.renderGeo=function(stage){ G.el=stage; stage.onclick=onClick; stage.onkeydown=onKey; stage.oninput=onInput; draw(); };
+try{ if(ST.view==='welcome' || (!curLang() && ST.view!=='study' && ST.view!=='hist' && ST.view!=='geo' && ST.view!=='sharia')) render(); }catch(err){}
 function draw(){
   const s=G.s;
   if(s==='choose') return vChoose();
@@ -545,20 +546,21 @@ function mExplore(id){
 }
 function vMLearn(){
   const s=G.ml; if(!s||!s.m)return vMHome(); const m=s.m;
-  const info=s.sel?(()=>{const mm=m.members.find(x=>x.iso===s.sel); const g=m.groups[mm.gi]; return '<div class="gm-info"><b>'+hx(mm.n)+'</b><span class="gm-pill" style="background:'+g.c+'">'+hx(g.n)+'</span><span class="gm-lv">'+dotsM(mm.iso)+'</span><span class="gm-acts"><button type="button" class="ht-mini yes" data-act="mlknow" data-v="'+mm.iso+'">✔ حفظتها</button><button type="button" class="ht-mini" data-act="mlno" data-v="'+mm.iso+'">✘ لم أحفظها</button></span></div>';})():'<div class="gm-info"><span>اضغط على أي دولة على الخريطة لتعرف اسمها ومجموعتها.</span></div>';
+  const info=s.sel?(()=>{const mm=m.members.find(x=>x.iso===s.sel); if(!mm) return ''; const g=m.groups[mm.gi]; return '<div class="gm-info"><b>'+hx(mm.n)+'</b><span class="gm-pill" style="background:'+g.c+'">'+hx(g.n)+'</span><span class="gm-lv">'+dotsM(mm.iso)+'</span><span class="gm-acts"><button type="button" class="ht-mini yes" data-act="mlknow" data-v="'+mm.iso+'">✔ حفظتها</button><button type="button" class="ht-mini" data-act="mlno" data-v="'+mm.iso+'">✘ لم أحفظها</button></span></div>';})():'<div class="gm-info"><span>اضغط على أي دولة على الخريطة لتعرف اسمها ومجموعتها.</span></div>';
   put(mtop('🗺️ '+hx(m.t),'<button type="button" class="ht-mini" data-act="mquiz" data-v="'+m.id+'">🎯 اختبرني</button>')+
     '<div class="gm-legs gm-legs-top">'+m.groups.map(g=>'<span class="gm-leg"><i style="background:'+g.c+'"></i>'+hx(g.n)+'</span>').join('')+'</div>'+
     '<div class="gm-wrap">'+svgMap(m,{learn:true,sel:s.sel?{[s.sel]:true}:{},click:true})+'</div>'+info);
 }
 function mLearnTap(iso){
   const s=G.ml; if(!s||!s.m)return; if(!WC[iso])return;
+  if(!s.m.members.some(x=>x.iso===iso)){ try{ showFloatingFeedback('هذه الدولة ليست ضمن دول هذه الخريطة','bad'); }catch(e){} return; }
   s.sel=iso; vMLearn();
 }
 function mLearnMark(iso,ok){ const m=G.ml&&G.ml.m; if(!m)return; const mm=m.members.find(x=>x.iso===iso); if(!mm)return; markM(iso,ok); if(ok&&lvM(iso)<2){ GM().lv[iso]=2; saveMeta(); } vMLearn(); }
 function mChoose(id){
   const m=MBA[id]; if(!m)return vMHome();
   G.mm={m}; G.s='mchoose';
-  put(mtop('🎯 '+hx(m.t),'<button type="button" class="ht-mini" data-act="mhome">↩ الخرائط</button>')+
+  put(mtop('🎯 '+hx(m.t),'')+
     '<div class="gm-wrap">'+svgMap(m,{learn:true})+'</div>'+
     '<p class="ht-note">'+hx(m.d)+' · <b>'+m.members.length+'</b> دولة. اختر نوع الاختبار:</p>'+
     '<div class="ht-games"><button type="button" class="ht-game" data-act="mstart" data-v="'+m.id+'" data-m="find"><span class="ic">📍</span><b>أين تقع الدولة؟</b><small>يظهر اسم الدولة، اضغط عليها على الخريطة</small></button>'+
@@ -584,14 +586,14 @@ function vMQuiz(){
   }
   const it=q.items[q.i];
   if(find){
-    put(mtop('📍 أين تقع الدولة؟','<button type="button" class="ht-mini" data-act="mhome">↩ الخرائط</button>')+
+    put(mtop('📍 أين تقع الدولة؟','<button type="button" class="ht-mini" data-act="mchoose" data-v="'+m.id+'">↩ الأوضاع</button>')+
       '<div class="ht-note">السؤال '+(q.i+1)+' / '+q.items.length+' · النقاط '+q.score+'</div><div class="ht-prog"><i style="width:'+(q.i/q.items.length*100)+'%"></i></div>'+
       '<div class="ht-q"><small>اضغط على موقع هذه الدولة على الخريطة</small><div class="ht-date">'+hx(it.n)+'</div></div>'+
       '<div class="gm-wrap">'+svgMap(m,{click:true,mark:q.mark,learn:false})+'</div>');
     return;
   }
   const opts=mStartOpts(m,it);
-  put(mtop('🔎 ما هذه الدولة؟','<button type="button" class="ht-mini" data-act="mhome">↩ الخرائط</button>')+
+  put(mtop('🔎 ما هذه الدولة؟','<button type="button" class="ht-mini" data-act="mchoose" data-v="'+m.id+'">↩ الأوضاع</button>')+
     '<div class="ht-note">السؤال '+(q.i+1)+' / '+q.items.length+' · النقاط '+q.score+'</div><div class="ht-prog"><i style="width:'+(q.i/q.items.length*100)+'%"></i></div>'+
     '<div class="ht-q"><small>ما اسم الدولة الملوّنة على الخريطة؟</small></div>'+
     '<div class="gm-wrap gm-wrap-sm">'+svgMap(m,{target:it.iso,learn:false})+'</div>'+

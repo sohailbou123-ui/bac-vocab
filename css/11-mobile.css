@@ -1,0 +1,185 @@
+/* Jib El BAC — إصلاحات الجوال: العرض، الشريط السفلي، الإشعارات، وبطاقات المواد */
+
+/* ===== 0) تباين أسماء الرانكات ===== */
+.rk-t b{ color:#fff; text-shadow:0 0 10px var(--c); }
+
+/* ===== 1) الشريط السفلي ما يوسّعش الصفحة ===== */
+@media(max-width:899px){
+  html,body{ max-width:100%; overflow-x:clip; }
+  #side{
+    left:0!important; right:0!important; width:100%!important; max-width:100vw!important;
+    min-width:0!important; box-sizing:border-box!important; overflow:hidden;
+    gap:0!important; padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))!important;
+  }
+  #side .sd-item{
+    flex:1 1 0%!important; min-width:0!important; width:auto!important;
+    padding:7px 2px 5px!important; font-size:11px!important; line-height:1.15!important;
+    gap:3px!important; white-space:nowrap; overflow:hidden;
+  }
+  #side .sd-item i{ font-size:18px!important; width:auto!important; line-height:1.1!important; }
+  #side .sd-item span{ display:block; max-width:100%; overflow:hidden; text-overflow:ellipsis; }
+  #side .sd-grp{ flex:1 1 0%!important; min-width:0!important; }
+  #side .sd-panel{ position:absolute; bottom:100%; inset-inline:8px; margin-bottom:6px; background:var(--panel); border:1.5px solid var(--line); border-radius:16px; box-shadow:var(--sh-md); }
+  body{ padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))!important; }
+  body{ --fb-b: calc(74px + env(safe-area-inset-bottom,0px)); }
+}
+
+/* ===== 2) الإشعارات فوق الشريط السفلي ===== */
+@media(max-width:899px){
+  body > div[role="status"]{
+    font-size:13.5px!important; padding:10px 16px!important; max-width:calc(100vw - 28px)!important;
+    border-radius:14px!important; box-shadow:0 10px 28px -8px rgba(0,0,0,.55)!important;
+  }
+}
+
+/* ===== 3) الصفحة الرئيسية على الجوال ===== */
+@media(max-width:640px){
+  /* بطاقات المواد: صفوف أفقية مرتّبة بدل عمودين بطول مختلف */
+  body[data-view="welcome"] .hb-subjects{ grid-template-columns:1fr!important; gap:9px!important; }
+  body[data-view="welcome"] .hb-sub{
+    display:grid!important; grid-template-columns:48px minmax(0,1fr) auto;
+    grid-template-areas:"ic nm pc" "ic tt pc" "bar bar bar" "jump jump jump";
+    align-items:center; justify-items:start; text-align:start;
+    column-gap:11px; row-gap:2px; min-height:0!important; padding:11px 13px 10px!important; border-radius:18px!important;
+  }
+  body[data-view="welcome"] .hb-sub .go,
+  body[data-view="welcome"] .hb-new{ display:none!important; }
+  body[data-view="welcome"] .hb-sub .ic{ grid-area:ic; width:48px!important; height:48px!important; display:grid!important; place-items:center; margin:0!important; font-size:38px!important; line-height:1!important; }
+  body[data-view="welcome"] .hb-sub.hist .ic{ font-size:38px!important; line-height:1!important; }
+  body[data-view="welcome"] .hb-sub[data-lang] .ic svg, body[data-view="welcome"] .hb-sub[data-lang] .ic .flag-svg{ width:44px!important; height:31px!important; transform:none!important; margin:0!important; border-radius:7px; }
+  body[data-view="welcome"] .hb-sub .nm{ grid-area:nm; font-size:17px!important; line-height:1.3!important; white-space:normal!important; }
+  body[data-view="welcome"] .hb-sub .tt{ grid-area:tt; font-size:11.5px!important; line-height:1.5!important; min-height:0!important; color:var(--ink-dim); }
+  body[data-view="welcome"] .hb-sub .pc{ grid-area:pc; align-self:center; font-size:13px!important; font-weight:800; padding:4px 10px; border-radius:99px; background:var(--panel-raised); border:1px solid var(--line); min-width:44px; text-align:center; }
+  body[data-view="welcome"] .hb-sub .hb-bar{ grid-area:bar; width:100%; height:5px!important; margin-top:5px!important; }
+  body[data-view="welcome"] .hb-sub .hb-jump{ grid-area:jump; width:100%; display:flex!important; flex-direction:row!important; flex-wrap:wrap!important; justify-content:flex-start!important; gap:5px!important; padding:2px 0 1px!important; margin-top:4px!important; }
+  body[data-view="welcome"] .hb-jump button{ flex:0 0 auto; font-size:10.5px!important; padding:4px 9px!important; border-radius:99px!important; line-height:1.4!important; white-space:nowrap; }
+
+  /* شبكة المواد القادمة */
+  .soon-grid{ gap:8px!important; }
+  .soon-card{ width:100%; font:inherit; color:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent; padding:14px 8px 12px!important; border-radius:16px!important; }
+  .soon-card:active{ transform:scale(.97); }
+  .soon-card .si{ font-size:30px!important; }
+  .soon-card b{ font-size:14px!important; }
+  .soon-card em{ font-size:10.5px!important; padding:3px 10px!important; }
+
+  /* شريط الأدوات: أسطر بدل قصّ أفقي */
+  body[data-view="welcome"] .wl-tools{ flex-wrap:wrap!important; overflow:visible!important; justify-content:center!important; }
+}
+
+/* ===== 4) الهيدر على الجوال: مضغوط وما ياكلش الشاشة ===== */
+@media(max-width:899px){
+  body:not([data-view="study"]) .masthead{
+    padding:9px 11px!important; margin-bottom:8px!important; row-gap:5px!important; column-gap:8px!important; border-radius:0 0 18px 18px;
+  }
+  body:not([data-view="study"]) .masthead .bac-strip,
+  body:not([data-view="study"]) .masthead .hf,
+  body:not([data-view="study"]) .masthead .hf-av2,
+  body:not([data-view="study"]) .masthead .masthead-lily,
+  body:not([data-view="study"]) .masthead .masthead-icon{ display:none!important; }
+  body:not([data-view="study"]) .masthead .masthead-icon-stack{ gap:0!important; width:44px!important; height:44px!important; }
+  body:not([data-view="study"]) .masthead .masthead-icon-stack .masthead-avatar{ width:44px!important; height:44px!important; border-radius:13px!important; }
+  body:not([data-view="study"]) .masthead .byline{ display:none!important; }
+  body:not([data-view="study"]) .masthead h1{ font-size:clamp(19px,5.4vw,23px)!important; line-height:1.15!important; }
+  body:not([data-view="study"]) .masthead .bac-badge{ font-size:10px!important; padding:2px 8px!important; }
+  body:not([data-view="study"]) .masthead .creator-credit{ font-size:10.5px!important; margin-top:0!important; white-space:nowrap; max-width:100%; overflow:hidden; text-overflow:ellipsis; }
+  body:not([data-view="study"]) .masthead .theme-switch{ margin-top:3px!important; padding:3px!important; }
+  body:not([data-view="study"]) .masthead .theme-switch>button{ height:30px!important; min-height:30px!important; min-width:30px!important; font-size:11.5px!important; padding:0 8px!important; }
+  body:not([data-view="study"]) .masthead .mh-prof{ width:42px!important; height:42px!important; font-size:20px!important; }
+  #topInstall{ padding:8px 12px!important; font-size:12px!important; line-height:1.4!important; border-radius:14px!important; margin-bottom:8px!important; }
+  #topInstall small{ display:none!important; }
+}
+
+/* ===== 5) صفحات المواد (تاريخ/جغرافيا/شريعة) على الجوال ===== */
+@media(max-width:560px){
+  .ht-top{ gap:6px!important; margin:2px 0 8px!important; }
+  .ht-top>button.ht-back{ padding:6px 10px!important; font-size:12px!important; border-radius:12px!important; white-space:nowrap; }
+  .ht-top b{ font-size:15px!important; line-height:1.35!important; }
+  .ht-top .ht-mini{ padding:5px 9px!important; font-size:11px!important; }
+  .ht-choose-h{ margin:8px 0 2px!important; }
+  .ht-choose-h h2{ font-size:20px!important; }
+  .ht-choose-h p{ font-size:12.5px!important; }
+  .ht-pick{ padding:15px 13px!important; gap:12px!important; border-radius:18px!important; }
+  .ht-pick .ic{ font-size:36px!important; }
+  .ht-hero{ padding:14px!important; gap:12px!important; border-radius:18px!important; }
+  .ht-hero h2{ font-size:18px!important; }
+  .ht-hero p{ font-size:12.5px!important; line-height:1.65!important; }
+  .ht-ring{ width:64px!important; height:64px!important; }
+  .ht-ring span{ font-size:15px!important; }
+  .ht-games{ gap:9px!important; }
+  .ht-game{ padding:12px 10px!important; border-radius:16px!important; }
+  .ht-game b{ font-size:13.5px!important; }
+  .ht-game small{ font-size:11px!important; }
+  .ht-q{ padding:14px 12px!important; border-radius:16px!important; }
+  .ht-q .ht-ev{ font-size:16px!important; line-height:1.7!important; }
+  .ht-q .ht-date{ font-size:21px!important; }
+  .ht-opt{ padding:12px 14px!important; font-size:14.5px!important; border-radius:14px!important; }
+  .ht-two{ gap:8px!important; }
+  .ht-btn{ padding:11px 12px!important; font-size:14px!important; }
+  .ht-year input{ font-size:17px!important; padding:11px 12px!important; }
+  .gm-card{ padding:14px 14px 12px!important; border-radius:18px!important; }
+  .gm-card-h{ flex-direction:column; gap:4px; }
+  .gm-card-h b{ font-size:15.5px!important; }
+  .gm-meta{ align-items:flex-start; }
+  .gm-info{ padding:10px 12px!important; font-size:13px!important; }
+  .gm-info b{ font-size:14.5px!important; }
+}
+
+/* ===== 6) الرئيسية: بانر وفوتر أخفّ ===== */
+@media(max-width:640px){
+  body[data-view="welcome"] .hb-banner{ min-height:180px!important; border-radius:18px!important; background-size:cover; background-position:30% center; }
+  body[data-view="welcome"] .hb-in{ width:62%!important; padding:16px 12px!important; }
+  body[data-view="welcome"] .hb-in h2{ font-size:19px!important; }
+  body[data-view="welcome"] .hb-in h2 .en{ font-size:1.2em!important; }
+  body[data-view="welcome"] .hb-in p{ font-size:12px!important; margin-top:5px!important; line-height:1.6!important; }
+  body[data-view="welcome"] .hb-swoosh{ margin:3px auto 8px!important; height:7px!important; }
+  body[data-view="welcome"] .hb-cta{ padding:9px 18px!important; font-size:13px!important; }
+  body[data-view="welcome"] .hb-sec{ margin:16px 0 9px!important; }
+  body[data-view="welcome"] .hb-sec b{ font-size:16.5px!important; }
+  body[data-view="welcome"] .contact-foot{ margin-top:12px!important; gap:4px!important; }
+  body[data-view="welcome"] .contact-foot .dua{ font-size:11px!important; line-height:1.6!important; }
+  .top-contact{ padding:8px 14px!important; font-size:12.5px!important; }
+}
+
+/* ===== 7) نوافذ الجوائز/الدعاء على الجوال: تدخل الشاشة كاملة ===== */
+@media(max-width:640px){
+  .dua-ov{ padding:10px!important; align-items:center!important; overflow-y:auto; -webkit-overflow-scrolling:touch; }
+  .dua-box{ max-width:100%!important; max-height:calc(100dvh - 20px)!important; overflow-y:auto!important; border-radius:20px!important; }
+  .dua-box.rk-box{ max-height:calc(100dvh - 20px)!important; }
+  .dua-head{ padding:14px 14px 10px!important; }
+  .dua-head .ic{ font-size:30px!important; }
+  .dua-head h2{ font-size:17px!important; margin-top:3px!important; line-height:1.4!important; }
+  .dua-body{ padding:10px 14px 4px!important; font-size:13px!important; line-height:1.8!important; }
+  .rk-path{ grid-template-columns:repeat(3,minmax(0,1fr))!important; gap:7px!important; padding:8px 10px 2px!important; }
+  .rk{ padding:9px 4px 8px!important; border-radius:14px!important; gap:2px!important; }
+  .rk-i{ font-size:26px!important; }
+  .rk-t b{ font-size:12.5px!important; }
+  .rk-t small{ font-size:10px!important; line-height:1.35!important; }
+  .rk-ask{ padding:8px 12px 0!important; font-size:12px!important; line-height:1.7!important; }
+  .dua-act{ padding:10px 14px 14px!important; gap:8px!important; }
+  .dua-share{ padding:11px!important; font-size:14px!important; border-radius:14px!important; }
+  .dua-close{ padding:7px!important; font-size:13px!important; }
+  .dua-row a,.dua-row button{ padding:9px 6px!important; font-size:12.5px!important; }
+}
+
+/* ===== 7.5) زر الجوائز العائم أصغر على الجوال ===== */
+@media(max-width:899px){
+  .fab-wrap{ left:10px!important; bottom:calc(72px + env(safe-area-inset-bottom,0px))!important; }
+  .fab{ width:44px!important; height:44px!important; font-size:19px!important; opacity:.92; }
+}
+
+/* ===== 8) زر التثبيت يختفي داخل صفحات المواد على الجوال ===== */
+@media(max-width:899px){
+  body[data-view="geo"] #topInstall,
+  body[data-view="hist"] #topInstall,
+  body[data-view="sharia"] #topInstall{ display:none!important; }
+  /* داخل صفحات المواد: الهيدر سطر واحد بلا شريط ثيمات (الثيمات متاحة في الرئيسية) */
+  body[data-view="geo"] .masthead .theme-switch,
+  body[data-view="hist"] .masthead .theme-switch,
+  body[data-view="sharia"] .masthead .theme-switch{ display:none!important; }
+  body[data-view="geo"] .masthead,
+  body[data-view="hist"] .masthead,
+  body[data-view="sharia"] .masthead{ padding:8px 11px!important; margin-bottom:6px!important; }
+  body[data-view="geo"] .masthead h1,
+  body[data-view="hist"] .masthead h1,
+  body[data-view="sharia"] .masthead h1{ font-size:19px!important; }
+}

@@ -13,8 +13,13 @@ function socialRow(){
 function soonSubjects(){
   const L=[['📖','العربية','#8e5bd6'],['💭','الفلسفة','#e07a1f']];
   return `<div class="hb-sec"><b>⏳ مواد قادمة قريبًا</b><small>نشتغل عليها</small></div>
-  <div class="soon-grid">${L.map(x=>`<div class="soon-card" style="--ac:${x[2]}"><span class="si">${x[0]}</span><b>${x[1]}</b><em>قريبًا</em></div>`).join('')}</div>`;
+  <div class="soon-grid">${L.map(x=>`<button type="button" class="soon-card" style="--ac:${x[2]}" data-soon="${esc(x[1])}" aria-label="${esc(x[1])} — قريبًا"><span class="si">${x[0]}</span><b>${esc(x[1])}</b><em>قريبًا</em></button>`).join('')}</div>`;
 }
+document.addEventListener('click',e=>{
+  const c=e.target.closest&&e.target.closest('.soon-card'); if(!c) return;
+  const nm=c.dataset.soon||'هذه المادة';
+  try{ showFloatingFeedback('⏳ '+nm+' قادمة قريبًا إن شاء الله — نشتغل عليها','good'); }catch(err){}
+});
 function feedbackCard(){
   return `<a class="fb-card" href="https://t.me/slam3likm" target="_blank" rel="noopener">
     <span class="fb-ic">💡</span>
