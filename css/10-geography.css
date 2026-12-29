@@ -25,7 +25,13 @@
 .gm-acts .ht-mini.yes{background:linear-gradient(135deg,#16a085,#0f8a75);color:#fff}
 
 /* ===== الخريطة ===== */
-.gm-wrap{direction:ltr;border-radius:22px;overflow:hidden;background:linear-gradient(180deg,#e3f1fb,#c6e0f3);border:1.5px solid rgba(255,255,255,.55);box-shadow:var(--sh-md);margin:12px auto;padding:6px;max-width:820px}
+.gm-wrap{position:relative;direction:ltr;border-radius:22px;overflow:hidden;background:linear-gradient(180deg,#e3f1fb,#c6e0f3);border:1.5px solid rgba(255,255,255,.55);box-shadow:var(--sh-md);margin:12px auto;padding:6px;max-width:820px}
+.gm-ctl{position:absolute;top:12px;left:12px;z-index:4;display:flex;flex-direction:column;gap:6px;direction:ltr}
+.gm-zb{width:38px;height:38px;display:flex;align-items:center;justify-content:center;padding:0;border-radius:12px;border:1.5px solid rgba(255,255,255,.75);background:rgba(15,42,70,.78);color:#fff;font:800 22px/1 'Tajawal',Arial,sans-serif;cursor:pointer;box-shadow:0 3px 10px rgba(10,35,60,.28);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);transition:background .15s,transform .1s,opacity .15s;user-select:none;touch-action:manipulation}
+.gm-zb:hover{background:rgba(20,60,100,.92)}
+.gm-zb:active{transform:scale(.94)}
+.gm-zb:disabled{opacity:.35;cursor:default}
+.gm-zb.gm-zr{font-size:17px}
 .gm-wrap-sm{max-width:460px;margin-inline:auto}
 .gm-svg{display:block;width:100%;height:auto;max-height:70vh;border-radius:16px;background:radial-gradient(circle at 28% 18%,#f4faff 0%,#d6ebf9 48%,#b7d8ef 100%)}
 .gm-grat line{stroke:rgba(60,110,155,.14);stroke-width:.6;vector-effect:non-scaling-stroke}
@@ -35,17 +41,40 @@
 .gm-svg .gm-ok{stroke:#ffffff;stroke-width:.8}
 .gm-svg .gm-ok:hover{stroke:#0d3b66;stroke-width:1.6}
 .gm-svg .gm-ok:not(.gm-good):not(.gm-bad):not(.gm-miss):not(.gm-target):not(.gm-sel){filter:drop-shadow(0 1px 1px rgba(15,45,75,.22))}
-.gm-svg .gm-good{fill:#2e9e6b!important;stroke:#0e5a3a;stroke-width:1.4}
-.gm-svg .gm-bad{fill:#e04545!important;stroke:#7f1d1d;stroke-width:1.4}
-.gm-svg .gm-miss{fill:#f0a33a!important;stroke:#92400e;stroke-width:1.4}
+.gm-svg .gm-good{fill:#22a565!important;stroke:#ffffff!important;stroke-width:1.8!important;filter:drop-shadow(0 0 5px rgba(20,170,95,.95));animation:gmGoodGlow 1.4s ease-in-out infinite}
+.gm-svg .gm-bad{fill:#dc3d3d!important;stroke:#ffffff!important;stroke-width:1.8!important;filter:drop-shadow(0 0 4px rgba(200,30,30,.8))}
+.gm-svg .gm-miss{fill:#f0a33a!important;stroke:#ffffff!important;stroke-width:1.6!important}
 .gm-svg .gm-sel{stroke:#ffffff!important;stroke-width:2!important;filter:drop-shadow(0 0 3px rgba(0,0,0,.45))}
 .gm-svg .gm-target{fill:#ff8a1f!important;stroke:#ffffff!important;stroke-width:2.2!important;filter:drop-shadow(0 0 4px rgba(255,120,20,.85)) brightness(1.03);animation:gmTargetGlow 1.6s ease-in-out infinite}
+.gm-svg.gm-judged .gm-c:not(.gm-good):not(.gm-bad){opacity:.48}
 .gm-pin{pointer-events:none}
 .gm-halo{fill:rgba(255,255,255,.16);stroke:rgba(255,255,255,.85);stroke-width:1.5;vector-effect:non-scaling-stroke}
 .gm-ring{fill:none;stroke:#fff3c4;stroke-width:2.2;vector-effect:non-scaling-stroke;transform-box:fill-box;transform-origin:center;animation:gmPing 1.6s ease-out infinite;filter:drop-shadow(0 0 2px rgba(90,40,0,.8))}
+.gm-pin-ok .gm-halo{fill:rgba(50,220,130,.16);stroke:rgba(160,255,205,.9)}
+.gm-pin-ok .gm-ring{stroke:#9dffc8;filter:drop-shadow(0 0 3px rgba(0,110,55,.9))}
+.gm-mk{pointer-events:none}
+.gm-mk circle{stroke:#fff;stroke-width:2;vector-effect:non-scaling-stroke}
+.gm-mk text{fill:#fff;font-family:'Tajawal',Arial,sans-serif;font-weight:800}
+.gm-mk-ok circle{fill:#1e9e60}
+.gm-mk-bad circle{fill:#d93636}
+.gm-fb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;max-width:820px;margin:8px auto 10px;padding:12px 14px;border-radius:16px;border:1.5px solid;font:600 14px 'Tajawal',sans-serif;box-shadow:var(--sh-sm);direction:rtl;text-align:right}
+.gm-fb.ok{background:#e6f7ee;border-color:#2e9e6b;color:#115c3b}
+.gm-fb.bad{background:#fdecec;border-color:#dc3d3d;color:#8f1d1d}
+.gm-fb-ic{flex:0 0 auto;width:34px;height:34px;display:flex;align-items:center;justify-content:center;border-radius:50%;color:#fff;font:800 18px/1 'Tajawal',sans-serif}
+.gm-fb.ok .gm-fb-ic{background:#22a565}
+.gm-fb.bad .gm-fb-ic{background:#dc3d3d}
+.gm-fb-t{flex:1;min-width:160px;line-height:1.55}
+.gm-fb-t b{display:block;font:800 15px 'Tajawal',sans-serif}
+.gm-fb-t small{display:block;font-size:13px;opacity:.95}
+.gm-fb-t em{font-style:normal;font-weight:800;padding:1px 6px;border-radius:8px;background:rgba(0,0,0,.06)}
+.gm-fb-t .r{color:#b91c1c}
+.gm-fb-t .g{color:#0f7a48}
+.gm-nx{flex:0 0 auto;padding:10px 16px;border-radius:12px;border:none;background:#1b2a4a;color:#fff;font:800 14px 'Tajawal',sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.gm-nx:hover{background:#243c6b}
 @keyframes gmPing{0%{transform:scale(.7);opacity:1}70%{transform:scale(1.9);opacity:.25}100%{transform:scale(2.1);opacity:0}}
 @keyframes gmTargetGlow{0%,100%{filter:drop-shadow(0 0 3px rgba(255,120,20,.75)) brightness(1.03)}50%{filter:drop-shadow(0 0 7px rgba(255,150,40,.95)) brightness(1.12)}}
-@media(prefers-reduced-motion:reduce){.gm-ring,.gm-target{animation:none}}
+@keyframes gmGoodGlow{0%,100%{filter:drop-shadow(0 0 3px rgba(20,170,95,.8)) brightness(1.02)}50%{filter:drop-shadow(0 0 8px rgba(40,220,130,1)) brightness(1.12)}}
+@media(prefers-reduced-motion:reduce){.gm-ring,.gm-target,.gm-good{animation:none}}
 
 /* خيارات «ما هذه الدولة؟»: شبكة 2×2 */
 .gm-two{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
@@ -65,6 +94,13 @@
   .gm-grid{grid-template-columns:1fr}
   .gm-wrap{padding:4px;border-radius:18px;margin:8px auto}
   .gm-svg{max-height:62vh}
+  .gm-ctl{top:10px;left:10px;gap:6px}
+  .gm-zb{width:42px;height:42px;border-radius:13px;font-size:24px}
+  .gm-zb.gm-zr{font-size:18px}
+  .gm-fb{padding:10px 12px;gap:8px;margin:6px auto 8px;font-size:13px;border-radius:14px}
+  .gm-fb-ic{width:30px;height:30px;font-size:16px}
+  .gm-fb-t b{font-size:14px}
+  .gm-nx{width:100%;padding:11px 14px}
   .gm-info .gm-acts{margin-inline-start:0}
   .gm-two .ht-opt{font-size:13.5px!important;padding:11px 6px!important;min-height:48px;line-height:1.35}
 }

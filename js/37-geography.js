@@ -79,10 +79,66 @@ function zoomFor(m, iso, minW, minH){
   const y=Math.max(base[1], Math.min(b.cy-h/2, base[1]+base[3]-h));
   return [x,y,w,h];
 }
+const parseVB=s=>String(s||'').trim().split(/[\s,]+/).map(Number);
+const vbStr=vb=>vb.map(v=>Math.round(v*10)/10).join(' ');
+const vbEq=(a,b)=>!!(a&&b&&Math.abs(a[0]-b[0])<.05&&Math.abs(a[1]-b[1])<.05&&Math.abs(a[2]-b[2])<.05&&Math.abs(a[3]-b[3])<.05);
+function setVB(svg,vb){ svg.setAttribute('viewBox',vb.map(v=>Math.round(v*100)/100).join(' ')); }
+function syncZoom(svg){
+  const wrap=svg.closest?svg.closest('.gm-wrap'):null; if(!wrap) return;
+  const cur=parseVB(svg.getAttribute('viewBox')), full=parseVB(svg.dataset.full), home=parseVB(svg.dataset.home);
+  if(!cur.length||!full.length||!home.length) return;
+  wrap.querySelectorAll('.gm-zb').forEach(b=>{
+    const d=b.dataset.v;
+    if(d==='in') b.disabled = cur[2] <= full[2]/10 + .02;
+    else if(d==='out') b.disabled = cur[2] >= full[2] - .05 && cur[3] >= full[3] - .05;
+    else b.disabled = vbEq(cur, home);
+  });
+}
+/* أزرار التكبير/التصغير + السحب بالفأرة عند التقريب */
+function zoomMap(btn){
+  const wrap=btn.closest?btn.closest('.gm-wrap'):null, svg=wrap&&wrap.querySelector('.gm-svg'); if(!svg) return;
+  const cur=parseVB(svg.getAttribute('viewBox')), full=parseVB(svg.dataset.full), home=parseVB(svg.dataset.home);
+  if(cur.length!==4||full.length!==4||home.length!==4) return;
+  const dir=btn.dataset.v;
+  if(dir==='reset'){ setVB(svg,home); syncZoom(svg); return; }
+  const f=dir==='in'?1/1.45:1.45, ar=full[2]/full[3];
+  let w=cur[2]*f, minW=full[2]/10;
+  w=Math.min(Math.max(w,minW),full[2]);
+  let h=w/ar; if(h>full[3]){ h=full[3]; w=h*ar; }
+  const cx=cur[0]+cur[2]/2, cy=cur[1]+cur[3]/2;
+  let x=Math.min(Math.max(cx-w/2,full[0]),full[0]+full[2]-w);
+  let y=Math.min(Math.max(cy-h/2,full[1]),full[1]+full[3]-h);
+  setVB(svg,[x,y,w,h]); syncZoom(svg);
+}
+function onMapDown(e){
+  if(!e||e.pointerType==='touch') return;
+  if(e.button&&e.button!==0) return;
+  const t=e.target&&e.target.closest?e.target.closest('.gm-svg'):null; if(!t) return;
+  G.pan={svg:t,id:e.pointerId,x:e.clientX,y:e.clientY,vb:parseVB(t.getAttribute('viewBox')),full:parseVB(t.dataset.full),rect:t.getBoundingClientRect(),moved:false};
+}
+function onMapMove(e){
+  const p=G.pan; if(!p||p.id!==e.pointerId) return;
+  const dx=e.clientX-p.x, dy=e.clientY-p.y;
+  if(!p.moved){ if(Math.hypot(dx,dy)<5) return; p.moved=true; try{p.svg.setPointerCapture(p.id);}catch(err){} }
+  const sc=Math.max(p.vb[2]/p.rect.width, p.vb[3]/p.rect.height);
+  const f=p.full, w=p.vb[2], h=p.vb[3];
+  let x=Math.min(Math.max(p.vb[0]-dx*sc,f[0]),f[0]+f[2]-w);
+  let y=Math.min(Math.max(p.vb[1]-dy*sc,f[1]),f[1]+f[3]-h);
+  if(f[2]-w<.01) x=f[0];
+  if(f[3]-h<.01) y=f[1];
+  setVB(p.svg,[x,y,w,h]); syncZoom(p.svg);
+}
+function onMapUp(e){
+  const p=G.pan; if(!p||p.id!==e.pointerId) return;
+  if(p.moved){ G.noClick=Date.now()+350; try{p.svg.releasePointerCapture(p.id);}catch(err){} }
+  G.pan=null;
+}
 function svgMap(m,opt){
   opt=opt||{}; const sel=opt.sel||{}, done=opt.done||{}, mark=opt.mark||{};
   const focus=opt.focus||null;
   const vb=focus?zoomFor(m,focus,opt.focusMinW||44,opt.focusMinH||34):m.vb;
+  const homeS=vbStr(vb), fullS=vbStr(m.vb);
+  const canOut=!(vb[2]>=m.vb[2]-.05&&vb[3]>=m.vb[3]-.05);
   /* خطوط الشبكة (كل 10 درجات طول/عرض على الإسقاط) */
   let grid='';
   for(let gx=100;gx<1000;gx+=100){ if(gx>vb[0]&&gx<vb[0]+vb[2]) grid+='<line x1="'+gx+'" y1="'+vb[1]+'" x2="'+gx+'" y2="'+(vb[1]+vb[3])+'"/>'; }
@@ -91,22 +147,38 @@ function svgMap(m,opt){
   for(const iso in CPATH){
     let fill='#f2efe2', cls='gm-c';
     if(m.gOf[iso]!=null){ const g=m.groups[m.gOf[iso]]; fill=(opt.learn||sel[iso]||done[iso])?g.c:'#a8c4dc'; cls+=' gm-ok'; }
-    if(mark[iso]==='good'){fill='#2e9e6b';cls+=' gm-good';}
-    if(mark[iso]==='bad'){fill='#e04545';cls+=' gm-bad';}
+    if(mark[iso]==='good'){fill='#22a565';cls+=' gm-good';}
+    if(mark[iso]==='bad'){fill='#dc3d3d';cls+=' gm-bad';}
     if(mark[iso]==='miss'){fill='#f0a33a';cls+=' gm-miss';}
     if(sel[iso]){cls+=' gm-sel';}
     if(opt.target===iso){cls+=' gm-target';}
     shapes+='<path class="'+cls+'" data-iso="'+iso+'" fill="'+fill+'" d="'+CPATH[iso]+'"'+(opt.click?' data-mc="1"':'')+'></path>';
   }
-  /* حلقة نبض حول الدولة المطلوبة/المختارة */
+  /* حلقة نبض حول الدولة المطلوبة/المختارة أو الدولة الصحيحة بعد الحكم */
   let pin='';
-  const fo=focus?focusBox(focus):null;
+  let pinIso=focus;
+  if(opt.judged){ for(const k in mark){ if(mark[k]==='good'){ pinIso=k; break; } } }
+  const fo=pinIso?focusBox(pinIso):null;
   if(fo){
     const R=Math.max(vb[2]*0.032, 1.1).toFixed(2);
-    pin='<g class="gm-pin" pointer-events="none"><circle class="gm-halo" cx="'+fo.cx.toFixed(1)+'" cy="'+fo.cy.toFixed(1)+'" r="'+R+'"/><circle class="gm-ring" cx="'+fo.cx.toFixed(1)+'" cy="'+fo.cy.toFixed(1)+'" r="'+R+'"/></g>';
+    const ok=opt.judged||mark[pinIso]==='good';
+    pin='<g class="gm-pin'+(ok?' gm-pin-ok':'')+'" pointer-events="none"><circle class="gm-halo" cx="'+fo.cx.toFixed(1)+'" cy="'+fo.cy.toFixed(1)+'" r="'+R+'"/><circle class="gm-ring" cx="'+fo.cx.toFixed(1)+'" cy="'+fo.cy.toFixed(1)+'" r="'+R+'"/></g>';
   }
-  return '<svg class="gm-svg'+(focus?' gm-zoomed':'')+'" viewBox="'+vb.map(v=>Math.round(v*10)/10).join(' ')+'" preserveAspectRatio="xMidYMid meet" role="img" aria-label="'+hx(m.t)+'">'+
-    '<g class="gm-grat">'+grid+'</g>'+shapes+pin+'</svg>';
+  /* علامات ✓ / ✕ فوق الدولة الصحيحة والخاطئة */
+  let marks='';
+  for(const iso in mark){
+    const k=mark[iso]; if(k!=='good'&&k!=='bad') continue;
+    const b=focusBox(iso); if(!b) continue;
+    const R=Math.max(vb[2]*0.03, 1.0), fs=R*1.2;
+    marks+='<g class="gm-mk '+(k==='good'?'gm-mk-ok':'gm-mk-bad')+'" pointer-events="none"><circle cx="'+b.cx.toFixed(1)+'" cy="'+b.cy.toFixed(1)+'" r="'+R.toFixed(2)+'"/><text x="'+b.cx.toFixed(1)+'" y="'+(b.cy+fs*0.04).toFixed(1)+'" font-size="'+fs.toFixed(2)+'" text-anchor="middle" dominant-baseline="central">'+(k==='good'?'✓':'✕')+'</text></g>';
+  }
+  const ctl='<div class="gm-ctl" role="group" aria-label="تكبير وتصغير الخريطة">'+
+    '<button type="button" class="gm-zb" data-act="mzoom" data-v="in" title="تكبير الخريطة" aria-label="تكبير الخريطة">+</button>'+
+    '<button type="button" class="gm-zb" data-act="mzoom" data-v="out" title="تصغير الخريطة" aria-label="تصغير الخريطة"'+(canOut?'':' disabled')+'>−</button>'+
+    '<button type="button" class="gm-zb gm-zr" data-act="mzoom" data-v="reset" title="إعادة ضبط الخريطة" aria-label="إعادة ضبط الخريطة" disabled>⟲</button>'+
+    '</div>';
+  return ctl+'<svg class="gm-svg'+(focus?' gm-zoomed':'')+(opt.judged?' gm-judged':'')+'" viewBox="'+homeS+'" data-home="'+homeS+'" data-full="'+fullS+'" preserveAspectRatio="xMidYMid meet" role="img" aria-label="'+hx(m.t)+'">'+
+    '<g class="gm-grat">'+grid+'</g>'+shapes+pin+marks+'</svg>';
 }
 const flag=iso=>{const c=WC[iso];return c?hx(c.ar||c.n):iso;};
 /* ---------- أدوات مشتركة ---------- */
@@ -150,7 +222,7 @@ function vChoose(){
 window.__GEO={terms:TE,dates:E,maps:GMAPS,stat:geoStat,lvT:lvT,lvD:lvD,lvM:lvM,store:{GD:GD,GT:GT,GM:GM}};
 window.openGeo=function(){ G.s='choose'; clr(); ST.view='geo'; render(); window.scrollTo({top:0}); };
 window.openGeoAt=function(k){ openGeo(); try{ ({dates:vDHome,terms:vTHome,maps:vMHome})[k](); }catch(e){} };
-window.renderGeo=function(stage){ G.el=stage; stage.onclick=onClick; stage.onkeydown=onKey; stage.oninput=onInput; draw(); };
+window.renderGeo=function(stage){ G.el=stage; stage.onclick=onClick; stage.onkeydown=onKey; stage.oninput=onInput; stage.onpointerdown=onMapDown; stage.onpointermove=onMapMove; stage.onpointerup=onMapUp; stage.onpointercancel=onMapUp; draw(); };
 try{ if(ST.view==='welcome' || (!curLang() && ST.view!=='study' && ST.view!=='hist' && ST.view!=='geo' && ST.view!=='sharia')) render(); }catch(err){}
 function draw(){
   const s=G.s;
@@ -610,9 +682,21 @@ function mStart(id,mode){
   const m=MBA[id]; if(!m)return vMHome();
   let pool=m.members.slice();
   if(mode==='find'){ const big=pool.filter(x=>!TINY[x.iso]); if(big.length) pool=big; }
-  G.mq={m,mode,items:shuf(pool),i:0,score:0,miss:[],lock:false,mark:{}}; G.s='mquiz'; vMQuiz();
+  const items=shuf(pool).map(x=>mode==='name'?Object.assign({},x,{opts:mStartOpts(m,x)}):x);
+  G.mq={m,mode,items,i:0,score:0,miss:[],lock:false,mark:{},pick:null,fb:null}; G.s='mquiz'; vMQuiz();
 }
-function mNextQ(){ const q=G.mq; q.i++; q.lock=false; q.mark={}; vMQuiz(); }
+function mNextQ(){ const q=G.mq; if(!q)return; q.i++; q.lock=false; q.mark={}; q.pick=null; q.fb=null; vMQuiz(); }
+const cname=iso=>{const c=WC[iso];return c?(c.ar||c.n):iso;};
+function mapFB(q,it,find){
+  if(!q.fb) return '';
+  if(q.fb.ok) return '<div class="gm-fb ok"><span class="gm-fb-ic">✓</span><div class="gm-fb-t"><b>صحيح!</b><small>'+(find?'«'+hx(it.n)+'» في مكانها الصحيح.':'هي «'+hx(it.n)+'».')+'</small></div></div>';
+  const pick=q.pick&&q.pick!==it.iso?cname(q.pick):'';
+  const title=find?'خطأ — ليست هذه الدولة':'خطأ — الصحيحة: «'+hx(it.n)+'»';
+  const small=find
+    ?'الصحيحة: <em class="g">«'+hx(it.n)+'»</em> — <b class="g">الدولة الخضراء</b> على الخريطة'+(pick?' · اخترت <em class="r">«'+hx(pick)+'»</em> (الأحمر)':'')+'.'
+    :'<b class="g">الدولة الخضراء</b> على الخريطة هي الصحيحة'+(pick?' · اخترت <em class="r">«'+hx(pick)+'»</em> (الأحمر)':'')+'.';
+  return '<div class="gm-fb bad"><span class="gm-fb-ic">✕</span><div class="gm-fb-t"><b>'+title+'</b><small>'+small+'</small></div><button type="button" class="gm-nx" data-act="mnext">التالي ←</button></div>';
+}
 function vMQuiz(){
   const q=G.mq; if(!q){ G.s='mhome'; return vMHome(); }
   const m=q.m,find=q.mode==='find';
@@ -623,20 +707,22 @@ function vMQuiz(){
       (q.miss.length?'<ul>'+q.miss.map(x=>'<li><span>'+hx(x.n)+'</span><b>'+hx(x.g)+'</b></li>').join('')+'</ul>':'')+
       '<div class="ht-two"><button type="button" class="ht-btn yes" data-act="mstart" data-v="'+m.id+'" data-m="'+q.mode+'">جولة جديدة</button><button type="button" class="ht-btn" data-act="mchoose" data-v="'+m.id+'">نوع آخر</button></div></div>');
   }
-  const it=q.items[q.i];
+  const it=q.items[q.i], judged=!!(q.lock&&q.fb);
   if(find){
     put(mtop('📍 أين تقع الدولة؟','<button type="button" class="ht-mini" data-act="mchoose" data-v="'+m.id+'">↩ الأوضاع</button>')+
       '<div class="ht-note">السؤال '+(q.i+1)+' / '+q.items.length+' · النقاط '+q.score+'</div><div class="ht-prog"><i style="width:'+(q.i/q.items.length*100)+'%"></i></div>'+
       '<div class="ht-q"><small>اضغط على موقع هذه الدولة على الخريطة</small><div class="ht-date">'+hx(it.n)+'</div></div>'+
-      '<div class="gm-wrap">'+svgMap(m,{click:true,mark:q.mark,learn:false})+'</div>');
+      mapFB(q,it,true)+
+      '<div class="gm-wrap">'+svgMap(m,{click:!q.lock,mark:q.mark,learn:false,judged:judged})+'</div>');
     return;
   }
-  const opts=mStartOpts(m,it);
+  const opts=it.opts||mStartOpts(m,it);
   put(mtop('🔎 ما هذه الدولة؟','<button type="button" class="ht-mini" data-act="mchoose" data-v="'+m.id+'">↩ الأوضاع</button>')+
     '<div class="ht-note">السؤال '+(q.i+1)+' / '+q.items.length+' · النقاط '+q.score+'</div><div class="ht-prog"><i style="width:'+(q.i/q.items.length*100)+'%"></i></div>'+
     '<div class="ht-q"><small>ما اسم الدولة الملوّنة على الخريطة؟</small></div>'+
-    '<div class="gm-wrap">'+svgMap(m,{target:it.iso,learn:false,focus:it.iso,focusMinW:16,focusMinH:12})+'</div>'+
-    '<div class="ht-opts gm-two">'+opts.map(o=>'<button type="button" class="ht-opt" data-act="mqa" data-v="'+o.iso+'">'+hx(o.n)+'</button>').join('')+'</div>');
+    mapFB(q,it,false)+
+    '<div class="gm-wrap">'+svgMap(m,{target:judged?null:it.iso,mark:q.mark,learn:false,focus:it.iso,focusMinW:judged?24:16,focusMinH:judged?18:12,judged:judged})+'</div>'+
+    '<div class="ht-opts gm-two">'+opts.map(o=>{ let cl='ht-opt'; if(judged){ if(o.iso===it.iso)cl+=' good'; else if(o.iso===q.pick)cl+=' bad'; } return '<button type="button" class="'+cl+'" data-act="mqa" data-v="'+o.iso+'"'+(judged?' disabled':'')+'>'+hx(o.n)+'</button>'; }).join('')+'</div>');
 }
 function mStartOpts(m,it){
   const out=[it]; const seen=new Set([it.iso]);
@@ -645,25 +731,26 @@ function mStartOpts(m,it){
 }
 function mFindTap(iso){
   const q=G.mq; if(!q||q.lock||q.mode!=='find'||q.i>=q.items.length)return;
-  if(!WC[iso])return; const it=q.items[q.i];
-  q.lock=true;
-  if(iso===it.iso){ q.score++; markM(it.iso,true); q.mark={}; q.mark[iso]='good'; vMQuiz();
-    setTimeout(()=>{ if(ST.view!=='geo'||G.mq!==q||!q.lock)return; mNextQ(); },650);
-  } else {
-    markM(it.iso,false); q.miss.push({n:it.n,g:q.m.groups[it.gi].n}); q.mark={}; q.mark[iso]='bad'; q.mark[it.iso]='miss'; vMQuiz();
-    setTimeout(()=>{ if(ST.view!=='geo'||G.mq!==q||!q.lock)return; mNextQ(); },1400);
-  }
+  if(!WC[iso])return; const it=q.items[q.i], ok=iso===it.iso;
+  if(!q.m.members.some(x=>x.iso===iso)){ try{ showFloatingFeedback('هذه الدولة ليست ضمن دول هذه الخريطة','bad'); }catch(e){} return; }
+  q.lock=true; q.pick=iso; q.fb={ok};
+  if(ok){ q.score++; markM(it.iso,true); q.mark={}; q.mark[it.iso]='good'; }
+  else { markM(it.iso,false); q.miss.push({n:it.n,g:q.m.groups[it.gi].n}); q.mark={}; q.mark[it.iso]='good'; q.mark[iso]='bad'; }
+  vMQuiz();
+  if(ok) setTimeout(()=>{ if(ST.view!=='geo'||G.mq!==q||!q.lock)return; mNextQ(); },850);
 }
 function mNameAns(b){
-  const q=G.mq; if(!q||q.lock||q.mode!=='name'||q.i>=q.items.length)return; q.lock=true;
-  const it=q.items[q.i],ok=b.dataset.v===it.iso;
-  G.el.querySelectorAll('.ht-opt').forEach(x=>{ x.disabled=true; if(x.dataset.v===it.iso)x.classList.add('good'); });
-  if(!ok) b.classList.add('bad');
-  markM(it.iso,ok); if(ok)q.score++; else q.miss.push({n:it.n,g:q.m.groups[it.gi].n});
-  setTimeout(()=>{ if(ST.view!=='geo'||G.mq!==q)return; mNextQ(); }, ok?650:1600);
+  const q=G.mq; if(!q||q.lock||q.mode!=='name'||q.i>=q.items.length)return;
+  const it=q.items[q.i], iso=b.dataset.v, ok=iso===it.iso;
+  q.lock=true; q.pick=iso; q.fb={ok};
+  if(ok){ q.score++; markM(it.iso,true); q.mark={}; q.mark[it.iso]='good'; }
+  else { markM(it.iso,false); q.miss.push({n:it.n,g:q.m.groups[it.gi].n}); q.mark={}; q.mark[it.iso]='good'; q.mark[iso]='bad'; }
+  vMQuiz();
+  if(ok) setTimeout(()=>{ if(ST.view!=='geo'||G.mq!==q||!q.lock)return; mNextQ(); },850);
 }
 function resetGames(){ G.tq=G.tf=G.tm=G.ts=G.tl=G.tc=null; G.dq=G.dy=G.do_=G.ds=G.dm=G.dc=null; }
 function onClick(e){
+  if(G.noClick&&Date.now()<G.noClick){ const inMap=e.target.closest?e.target.closest('.gm-svg'):null; G.noClick=0; if(inMap) return; }
   const path=e.target.closest ? e.target.closest('path[data-mc]') : null;
   if(path){ const iso=path.getAttribute('data-iso'); if(G.s==='mlearn') mLearnTap(iso); else if(G.s==='mquiz') mFindTap(iso); return; }
   const b=e.target.closest ? e.target.closest('[data-act]') : null;
@@ -738,6 +825,8 @@ function onClick(e){
     case 'mchoose': mChoose(v); break;
     case 'mstart': mStart(v, b.dataset.m); break;
     case 'mqa': mNameAns(b); break;
+    case 'mnext': mNextQ(); break;
+    case 'mzoom': zoomMap(b); break;
     case 'plrow': b.classList.toggle('open'); break;
   }
 }
