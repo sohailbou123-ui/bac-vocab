@@ -20,7 +20,6 @@ var HELP={
   'في بطاقة التاريخ يمكنك الدخول مباشرة إلى قسم: التواريخ أو الشخصيات أو المصطلحات.',
   'في بطاقة الجغرافيا يمكنك الدخول مباشرة إلى: التواريخ أو المصطلحات أو الخرائط التفاعلية.',
   'تستطيع الرجوع إلى هذه الصفحة وتبديل المادة في أي وقت بزر <b>🏠 الرئيسية</b>.'],tip:'المواد المكتوب عليها «قريبًا» ما زالت قيد التحضير.'},
- rewards:{i:'🏆',t:'نظام المكافآت',p:'ميزة قادمة قريبًا: ستجمع نقاطًا كلما راجعت، وتفتح ثيمات حصرية وجوائز تحفيزية وإنجازات. لا يلزمك فعل شيء الآن، فقط واصل المراجعة.',s:[],tip:''},
  units:{i:'📖',t:'الوحدات الدراسية',p:'كل بطاقة تمثّل وحدة من المنهاج.',s:[
   'اضغط على الوحدة لتفتح قائمة <b>أوضاع التدريب</b> الخاصة بها.',
   'الشريط والنسبة تحت كل وحدة = نسبة إتقانك لمصطلحاتها.',
@@ -135,7 +134,7 @@ function inject(){
   add(document.querySelector('.masthead .title-row'),'header','inl');
   if(st){
     add(q('.hb-stats'),'stats','corner'); add(q('#hbUnitsHead b'),'units','inl'); add(q('#wlSubjects b'),'subjects','inl');
-    add(q('.rw-teaser'),'rewards','corner'); add(q('.hb-act:not(.alt)'),'vocab','corner'); add(q('.hb-act.alt'),'daily','corner');
+    add(q('.hb-act:not(.alt)'),'vocab','corner'); add(q('.hb-act.alt'),'daily','corner');
     st.querySelectorAll('.sec-title').forEach(function(t){ var x=t.textContent;
       if(x.indexOf('كلمة اليوم')>-1) add(t,'wotd','inl'); else if(x.indexOf('الإعدادات')>-1) add(t,'settings','inl'); else if(x.indexOf('النسخ الاحتياطي')>-1) add(t,'backup','inl'); });
     st.querySelectorAll('.page-head h2').forEach(function(h){ var x=h.textContent; if(x.indexOf('مراجعتي')>-1) add(h,'review','inl'); else if(x.indexOf('تقدّمي')>-1) add(h,'progress','inl'); });

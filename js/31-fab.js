@@ -1,8 +1,6 @@
-/* Jib El BAC — زر الجوائز العائم (mysFab) */
+/* Jib El BAC — الزر العائم 🚀 */
 
-document.getElementById('mysFab').onclick=function(){ if(window.jibOpenRewards)window.jibOpenRewards(); };
-
-/* على الجوال: زر الجوائز يختفي أثناء التمرير ويرجع بعد التوقف حتى لا يغطي المحتوى */
+/* على الجوال: الزر العائم يختفي أثناء التمرير ويرجع بعد التوقف حتى لا يغطي المحتوى */
 (function(){
   var f=document.querySelector('.fab-wrap'); if(!f) return;
   var t=null;

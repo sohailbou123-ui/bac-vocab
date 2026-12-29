@@ -191,11 +191,17 @@ const ttop=(t,ex)=>'<div class="ht-top"><button type="button" class="ht-back" da
 const dtop=(t,ex)=>'<div class="ht-top"><button type="button" class="ht-back" data-act="dhome">↩ التواريخ</button><b>'+t+'</b><span>'+(ex||'')+'</span></div>';
 const mtop=(t,ex)=>'<div class="ht-top"><button type="button" class="ht-back" data-act="mhome">↩ الخرائط</button><b>'+t+'</b><span>'+(ex||'')+'</span></div>';
 const chipBtn=(act,v,l,on)=>'<button type="button" class="ht-chip'+(on?' on':'')+'" data-act="'+act+'" data-v="'+v+'" aria-pressed="'+on+'">'+l+'</button>';
-function pickOpts(correct,poolArr,n,keyFn){
-  const out=[correct]; const seen=new Set([keyFn?keyFn(correct):correct]);
-  for(const c of shuf(poolArr)){ const k=keyFn?keyFn(c):c; if(seen.has(k))continue; seen.add(k); out.push(c); if(out.length>=n)break; }
-  return shuf(out);
+/* خيارات قوية: مصطلحات من نفس المجموعة أولًا، ثم من نفس الوحدة */
+function nearT(x){
+  const sim=new Set(); (window.GEO_T_SIM||[]).forEach(g=>{ if(g.includes(x.n)) g.forEach(n=>sim.add(n)); });
+  const no=new Set(); (window.GEO_T_CLASH||[]).forEach(p=>{ if(p.includes(x.n)) p.forEach(n=>no.add(n)); });
+  const P=shuf(TE.filter(y=>y.id!==x.id&&!no.has(y.n)));
+  return [...P.filter(y=>sim.has(y.n)),...P.filter(y=>!sim.has(y.n)&&y.u===x.u),...P.filter(y=>!sim.has(y.n)&&y.u!==x.u)];
 }
+const optsT=x=>shuf([x,...nearT(x).slice(0,3)]);
+/* خيارات قوية للتواريخ: ثلاثة من أقرب خمسة أحداث زمنيًا */
+function nearD(e){ return E.filter(y=>y.id!==e.id).sort((a,b)=>Math.abs(a.y-e.y)-Math.abs(b.y-e.y)); }
+const optsD=e=>shuf([e,...shuf(nearD(e).slice(0,5)).slice(0,3)]);
 function geoStat(){
   const gd=GD(),gt=GT(),gm=GM();
   const knownT=TE.filter(x=>(gt.lv[x.id]||0)>=2).length, knownD=E.filter(e=>(gd.lv[e.id]||0)>=2).length;
@@ -284,8 +290,8 @@ function tGo(v){
   if(v==='thome') return vTHome();
   const h=GT(),P=tpool();
   if(v==='tcards'){ G.tc={deck:shuf(P),i:0,flip:false,rev:false}; G.s='tcards'; return vTCards(); }
-  if(v==='tquiz'||v==='tmean'){ if(P.length<4)return; G.tq={mode:v==='tmean'?'mean':'who',items:P.map(x=>({e:x,o:pickOpts(x,P,4,y=>y.id)})),i:0,score:0,miss:[],lock:false}; G.s=v; return vTQuiz(); }
-  if(v==='ttf'){ if(P.length<4)return; G.tf={i:0,items:P.map(x=>{const fake=Math.random()<.5; const other=shuf(P.filter(y=>y.id!==x.id))[0]; return {x,ok:!fake,shown:fake&&other?other.d:x.d};}),score:0,miss:[],lock:false}; G.s='ttf'; return vTTF(); }
+  if(v==='tquiz'||v==='tmean'){ if(P.length<4)return; G.tq={mode:v==='tmean'?'mean':'who',items:P.map(x=>({e:x,o:optsT(x)})),i:0,score:0,miss:[],lock:false}; G.s=v; return vTQuiz(); }
+  if(v==='ttf'){ if(P.length<4)return; G.tf={i:0,items:P.map(x=>{const fake=Math.random()<.5; const other=nearT(x)[0]; return {x,ok:!fake,shown:fake&&other?other.d:x.d};}),score:0,miss:[],lock:false}; G.s='ttf'; return vTTF(); }
   if(v==='tmatch'){ if(P.length<3)return; const pick=shuf(P).slice(0,Math.min(5,P.length)); G.s='tmatch'; G.tm={pick,L:shuf(pick),R:shuf(pick),done:new Set(),sel:null,wrong:0,over:false,t0:Date.now()}; return vTMatch(); }
   if(v==='tspeed'){ if(P.length<4)return; clr(); G.s='tspeed'; G.ts={P,score:0,miss:[],left:60,cur:null,lock:false,over:false}; nextSpeedT();
     G.timer=setInterval(()=>{ const g=G.ts; if(!g||g.over){clr();return;} g.left--; if(g.left<=0){ g.left=0; g.over=true; clr(); if(ST.view==='geo'&&G.s==='tspeed') vTSpeed(); return; } if(ST.view==='geo'&&G.s==='tspeed'&&G.el){ const t=G.el.querySelector('.gp-timer'); if(t)t.textContent=g.left+' ث'; const bar=G.el.querySelector('.ht-prog i'); if(bar)bar.style.width=(g.left/60*100)+'%'; } },1000);
@@ -370,7 +376,7 @@ function tMatchTap(b){
   setTimeout(()=>{ if(G.tm===m) vTMatch(); },360);
 }
 function nextSpeedT(){
-  const g=G.ts; const x=shuf(g.P)[0]; const opts=pickOpts(x,g.P,4,y=>y.id).map(o=>({id:o.id,txt:o.n}));
+  const g=G.ts; const x=shuf(g.P)[0]; const opts=optsT(x).map(o=>({id:o.id,txt:o.n}));
   g.cur={x,opts}; g.lock=false;
 }
 function vTSpeed(){
@@ -476,7 +482,7 @@ function dGo(v){
   if(v==='dhome') return vDHome();
   const h=GD(),P=dpool();
   if(v==='dcards'){ G.dc={deck:shuf(P),i:0,flip:false,rev:false}; G.s='dcards'; return vDCards(); }
-  if(v==='dquiz'||v==='dwhat'){ if(P.length<4)return; G.dq={mode:v==='dwhat'?'what':'when',items:P.map(e=>({e,o:pickOpts(e,P,4,y=>y.id)})),i:0,score:0,miss:[],lock:false}; G.s=v; return vDQuiz(); }
+  if(v==='dquiz'||v==='dwhat'){ if(P.length<4)return; G.dq={mode:v==='dwhat'?'what':'when',items:P.map(e=>({e,o:optsD(e)})),i:0,score:0,miss:[],lock:false}; G.s=v; return vDQuiz(); }
   if(v==='dyear'){ G.dy={items:shuf(P).slice(0,12),i:0,score:0,miss:[],lock:false}; G.s='dyear'; return vDYear(); }
   if(v==='dorder'){ if(P.length<4)return; G.s='dorder'; G.do_={i:0,rounds:Math.min(6,Math.max(1,Math.floor(P.length/4))),score:0,miss:[]}; nextOrder(); return vDOrder(); }
   if(v==='dspeed'){ if(P.length<2)return; clr(); G.ds={P,score:0,miss:[],left:60,pair:null,lock:false,over:false,best:GD().best.speed||0}; nextDSpeed(); G.s='dspeed';

@@ -12,7 +12,7 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const x=cv.getContext
 // زر المشاركة والتثبيت
 let dip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e;const b=$('#vtInstall');if(b)b.style.display='flex';showInstall()});
 const w=document.createElement('div');w.className='fab-wrap';
-w.innerHTML=`<div class="fab-menu"><button data-a="sg">✨ اضغط</button><button data-a="lt" id="vtLite"></button><div style="display:none"><button data-a="in" id="vtInstall" style="display:none">📲 ثبّت التطبيق</button></div></div><button class="fab" aria-label="مشاركة">🚀</button>`;
+w.innerHTML=`<div class="fab-menu"><button data-a="sg">🆕 الجديد</button><button data-a="lt" id="vtLite"></button><div style="display:none"><button data-a="in" id="vtInstall" style="display:none">📲 ثبّت التطبيق</button></div></div><button class="fab" aria-label="مشاركة">🚀</button>`;
 document.body.appendChild(w);
 function liteLbl(){const b=document.getElementById('vtLite');if(b)b.textContent=document.documentElement.classList.contains('lite')?'⚡ وضع الأجهزة الضعيفة: مفعّل ✓':'⚡ وضع الأجهزة الضعيفة: متوقف'}
 liteLbl();
@@ -79,7 +79,7 @@ if(!(matchMedia('(display-mode:standalone)').matches||navigator.standalone)){$('
 window.openDuas=function(){openDuas()};
 window.openLearnerDuas=window.openDuas;
 w.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
- if(a==='sg'&&window.jibOpenRewards)window.jibOpenRewards();
+ if(a==='sg'&&window.jibOpenNews)window.jibOpenNews();
  if(a==='wa')open('https://wa.me/?text='+encodeURIComponent(MSG+URL_));
  if(a==='tg')open('https://t.me/share/url?url='+encodeURIComponent(URL_)+'&text='+encodeURIComponent(MSG));
  if(a==='cp'){try{await navigator.clipboard.writeText(URL_);toast('تم نسخ الرابط ✅')}catch(_){prompt('انسخ الرابط:',URL_)}}

@@ -7,7 +7,7 @@ function jibSections(){ return typeof socialRow==='function'?socialRow():''; }
 function renderWelcome(el){
   const H=window.__HT||null, L=curLang();
   const shariaStat = window.shariaStat ? window.shariaStat() : {quizzes:0,total:0,known:0,pct:0};
-  const arStat = window.arStat ? window.arStat() : {lessons:0,total:0,known:0,pct:0,lit:0,qaw:0,bal:0};
+  const arStat = window.arStat ? window.arStat() : {lessons:0,total:0,known:0,pct:0,lit:0,bal:0};
   const GS = window.__GEO ? window.__GEO.stat() : null;
   const nEn=ALL_BY_LANG.en.length, nFr=ALL_BY_LANG.fr.length;
   const nHist=H?H.E.length:0, nPeo=H?H.PE.length:0, nTer=H?H.TE.length:0;
@@ -83,7 +83,7 @@ function renderWelcome(el){
       <div class="tt">${arStat.lessons} درسًا · ${arStat.total} سؤالًا</div>
       <div class="hb-bar"><i style="width:${arStat.pct}%"></i></div>
       <div class="pc">${arStat.pct}%</div>
-      <div class="hb-jump"><button type="button" data-k="lit">📜 الأدب</button><button type="button" data-k="qaw">✏️ القواعد</button><button type="button" data-k="bal">🎨 البلاغة</button><button type="button" data-k="quiz">🎯 كويز</button></div>
+      <div class="hb-jump"><button type="button" data-k="lit">📜 الأدب</button><button type="button" data-k="bal">🎨 البلاغة</button><button type="button" data-k="quiz">🎯 كويز</button></div>
     </div>
   </div>
   ${soonSubjects()}
@@ -100,12 +100,6 @@ function renderWelcome(el){
     <div class="pfc-tx"><b>🎨 خصّص بروفايلك وصورتك</b><span>أضف صورتك، غيّر اسمك ولون خلفيتك واختر إطارك — كلها متاحة لك، اضغط وجرّب!</span></div>
     <span class="pfc-btn">✏️ خصّص الآن</span>
   </section>`}
-  <section class="rw-teaser" aria-label="نظام المكافآت والجوائز">
-    <span class="rw-pill">🚧 إضافة قادمة قريبًا</span>
-    <h3>🏆 نظام المكافآت والجوائز</h3>
-    <p>اجمع النقاط كل ما تراجع، وافتح <b>ثيمات حصرية</b> وجوائز تحفيزية ننتظر نكشفلك عليها قريبًا. كل يوم مراجعة = خطوة أقرب للجائزة!</p>
-    <div class="rw-row"><span>🎨 ثيمات خاصة</span><span>🎁 جوائز تحفيزية</span><span>⭐ نقاط وإنجازات</span><span>🥇 تحديات ومستويات</span></div>
-  </section>
   <div class="wl-widerow"><button type="button" class="pfc-wide" id="wlWide" title="تبديل عرض الصفحة"></button></div>
   </div>
   ${feedbackCard()}

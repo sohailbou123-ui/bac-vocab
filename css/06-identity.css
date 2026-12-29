@@ -49,12 +49,6 @@
 body[data-view="study"] .bac-strip,body[data-view="study"] .bac-art,body[data-view="study"] .bac-trophy{ display:none; }
 @media(prefers-reduced-motion:reduce){ .bac-motto{ transition:none; } }
 
-.mys-fab{ position:fixed; right:12px; bottom:calc(12px + env(safe-area-inset-bottom,0px)); z-index:900; width:46px; height:46px; padding:0; border-radius:50%; border:none; cursor:pointer; display:flex; align-items:center; justify-content:center; line-height:1; color:#fff; font-family:'Tajawal',sans-serif; background:linear-gradient(135deg,#8b5cf6,#ec4899); box-shadow:0 4px 12px -4px rgba(168,85,247,.6); opacity:.88; transition:opacity .2s; }
-.mys-fab:hover{ opacity:1; }
-.mys-t{ font-size:12px; font-weight:800; }
-.mys-fab:focus-visible{ outline:3px solid #fff; outline-offset:2px; }
-body[data-view="study"] .mys-fab{ display:none; }
-@media(prefers-reduced-motion:reduce){ .mys-fab,.mys-q{ animation:none; } }
 
 /* 🖱️ إصلاح النقر: البطاقة ما تتحرّك تحت المؤشر (كان الرفع عند المرور يُفلت النقر عند الحواف) */
 .unit-card:hover,.menu-card:hover,.wl-sub:hover{ transform:none !important; }
@@ -70,13 +64,13 @@ html.lite .stg,html.lite [class*="stg"]{ opacity:1 !important; transform:none !i
 .rk:nth-child(6){ border-width:2px; box-shadow:0 0 26px color-mix(in srgb,var(--c) 55%,transparent); }
 @keyframes rkIn{ from{opacity:0;transform:translateY(8px) scale(.94)} to{opacity:1;transform:none} }
 @keyframes rkFloat{ 0%,100%{translate:0 0} 50%{translate:0 -4px} }
+button.rk{ cursor:pointer; font-family:inherit; color:inherit; }
+button.rk:focus-visible{ outline:3px solid #ff9a1f; outline-offset:2px; }
 .rk-i{ font-size:42px; line-height:1; filter:drop-shadow(0 0 10px var(--c)); }
 .rk-t{ display:flex; flex-direction:column; gap:2px; }
 .rk-t b{ color:var(--c); font-size:17px; font-weight:800; }
 .rk-t small{ color:var(--ink-dim); font-size:12px; font-weight:600; }
-.rk-s{ display:none; }
 @media(max-width:420px){ .rk-path{ grid-template-columns:repeat(2,1fr); } }
-.rk-ask{ padding-top:14px; padding-bottom:0; }
 @media(prefers-reduced-motion:reduce){ .rk{ animation:none !important; } }
 
 /* إصلاحات الهيدر */
@@ -112,17 +106,8 @@ html.lite .stg,html.lite [class*="stg"]{ opacity:1 !important; transform:none !i
 .fb-tx small{font:600 12.5px 'Tajawal',sans-serif;color:var(--ink-dim);line-height:1.5}
 .fb-go{flex:none;padding:9px 15px;border-radius:99px;background:#229ED9;color:#fff;font:800 12.5px 'Tajawal',sans-serif;white-space:nowrap}
 @media(max-width:480px){.fb-card{flex-wrap:wrap}.fb-go{width:100%;text-align:center}}
-.rw-teaser{position:relative;overflow:hidden;margin:16px 0 6px;padding:18px 16px 16px;border-radius:24px;text-align:center;color:#fff;background:linear-gradient(135deg,#1b1340,#5b2bd6 55%,#ff8a3d 130%);box-shadow:var(--sh-md);border:1px solid rgba(255,255,255,.22)}
-.rw-teaser::before{content:"";position:absolute;inset:-40% -10% auto auto;width:260px;height:260px;background:radial-gradient(circle,rgba(255,255,255,.28),transparent 68%);pointer-events:none}
-.rw-pill{display:inline-block;padding:4px 13px;border-radius:99px;background:rgba(255,255,255,.2);font:800 11.5px 'Tajawal',sans-serif;letter-spacing:.3px}
-.rw-teaser h3{margin:9px 0 5px;font:800 20px 'Tajawal',sans-serif}
-.rw-teaser p{margin:0 auto 12px;max-width:520px;font:600 13.5px/1.7 'Tajawal',sans-serif;opacity:.95}
-.rw-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.rw-row span{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:99px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);font:700 12.5px 'Tajawal',sans-serif}
-@media(prefers-reduced-motion:no-preference){.rw-pill{animation:rwPulse 2.4s ease-in-out infinite}}
 @keyframes rwPulse{50%{box-shadow:0 0 0 6px rgba(255,255,255,.12)}}
 
-.mys-fab{display:none!important}
 #side{position:fixed;top:0;right:0;bottom:0;width:216px;z-index:70;display:flex;flex-direction:column;gap:6px;padding:20px 14px;background:var(--panel);border-left:2px solid var(--line);font-family:'Tajawal',sans-serif}
 .sd-logo{text-align:center;padding:4px 0 14px;border-bottom:1px solid var(--line-soft);margin-bottom:6px}
 .sd-logo b{display:block;font:800 21px 'Plus Jakarta Sans','Tajawal',sans-serif;color:var(--ink)}

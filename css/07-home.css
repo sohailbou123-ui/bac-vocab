@@ -124,10 +124,6 @@
 .soon-card em{ background:var(--panel); background:color-mix(in srgb,var(--ac) 16%,var(--panel)); color:var(--ink-dim); border:1px solid var(--line); border:1px solid color-mix(in srgb,var(--ac) 35%,var(--line)); }
 
 /* بطاقة المكافآت / الخطوات / الملاحظات بنفس الألوان */
-.rw-teaser{ margin:14px 0 8px; color:var(--ink); background:var(--panel); background:color-mix(in srgb,var(--primary) 9%,var(--panel)); border:1px solid var(--line); border-radius:20px; box-shadow:var(--sh-sm); }
-.rw-teaser::before{ display:none; }
-.rw-pill{ background:var(--primary); color:var(--on-primary,#fff); }
-.rw-row span{ background:var(--panel); border:1px solid var(--line); color:var(--ink); }
 .wl-tools{ margin:10px 0 0; }
 .wl-steps{ max-width:none; }
 .wl-steps div{ border:1px solid var(--line); border-radius:18px; box-shadow:var(--sh-sm); }
@@ -155,7 +151,7 @@ body[data-view="study"] .theme-switch{ background:transparent!important; border:
 .help-q:hover,.help-q:focus-visible{ background:var(--primary); color:var(--on-primary,#fff); transform:scale(1.12); outline:none; }
 .help-q.inl{ margin-inline-start:8px; }
 .help-q.corner{ position:absolute; top:8px; inset-inline-end:8px; z-index:4; }
-.hb-stats,.rw-teaser,.hb-act{ position:relative; }
+.hb-stats,.hb-act{ position:relative; }
 .ht-top .help-q{ margin-inline-start:6px; }
 .hb-stats > .help-q.corner{ top:-11px; }
 .masthead .help-q{ background:rgba(255,255,255,.9); color:#1b1b22; border-color:rgba(255,255,255,.9); }
@@ -226,7 +222,6 @@ html:not(.narrow) body[data-view="welcome"] .soon-grid{ grid-template-columns:re
   html:not(.narrow) body[data-view="welcome"] .hb-st .vl{ font-size:clamp(24px,2.2vw,34px); }
   html:not(.narrow) body[data-view="welcome"] .hb-st.lv .vl{ font-size:clamp(17px,1.6vw,24px); }
   html:not(.narrow) body[data-view="welcome"] .hb-st .lb{ font-size:clamp(12px,1vw,15px); }
-  html:not(.narrow) body[data-view="welcome"] .rw-teaser{ margin:clamp(12px,1.4vw,22px) 0; padding:clamp(18px,2vw,30px); }
   html:not(.narrow) body[data-view="welcome"] .hb-sec{ margin:clamp(24px,2.6vw,40px) 0 clamp(12px,1.2vw,18px); }
   html:not(.narrow) body[data-view="welcome"] .hb-sec b{ font-size:clamp(18px,1.6vw,24px); }
   html:not(.narrow) body[data-view="welcome"] .hb-sec small{ font-size:clamp(12.5px,1vw,15px); }

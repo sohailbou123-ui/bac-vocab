@@ -1,12 +1,11 @@
-/* Jib El BAC — قسم اللغة العربية: الأدب + القواعد + البلاغة (قراءة + كويزات) */
+/* Jib El BAC — قسم اللغة العربية: الأدب + البلاغة (قراءة + كويزات) */
 (function(){
-const D = window.AR_DATA || { lit:[], ext:[], qaw:[], bal:[] };
+const D = window.AR_DATA || { lit:[], ext:[], bal:[] };
 const SECS = [
   { id:'lit', ic:'📜', t:'الأدب', sub:'المحاور الأدبية وملاحقها', d:'المحاور السبعة: الشعر التعليمي، النثر العلمي، المهجر، الثورة الجزائرية، فلسطين، الشعر الاجتماعي، فنّ المقال + ملاحق الأنماط والأساليب.', c:'#8e5bd6' },
-  { id:'qaw', ic:'✏️', t:'القواعد', sub:'دروس الإعراب والبناء', d:'إذ/إذا/إذًا/إذن، الجمل التي لها محل والتي لا محل لها، الحال والتمييز، البدل وعطف البيان، أنواع الخبر، لو/لولا/لوما + ثوابت وتطبيقات.', c:'#3a5ef7' },
   { id:'bal', ic:'🎨', t:'البلاغة', sub:'الصور البيانية والمحسّنات والأساليب', d:'التشبيه، الاستعارة، الكناية، المجاز المرسل والعقلي، المحسّنات اللفظية والمعنوية، الأسلوب الخبري والإنشائي + تطبيقات البكالوريا.', c:'#e07a1f' }
 ];
-const MULTI = { lit: ['الأدب', []], qaw: ['القواعد', []], bal: ['البلاغة', []] };
+const MULTI = { lit: ['الأدب', []], bal: ['البلاغة', []] };
 function attach(list, sec){
   const out = [];
   (list || []).forEach(L => {
@@ -18,25 +17,26 @@ function attach(list, sec){
 }
 const LIT = attach(D.lit, 'lit');
 const EXT = attach(D.ext, 'lit');
-const QAW = attach(D.qaw, 'qaw');
 const BAL = attach(D.bal, 'bal');
-const ALL = [...LIT, ...EXT, ...QAW, ...BAL];
+const ALL = [...LIT, ...EXT, ...BAL];
 const BY = {}; ALL.forEach(L => BY[L.id] = L);
 function secLessons(sec){
   if (sec === 'lit') return [...LIT, ...EXT];
-  if (sec === 'qaw') return QAW;
   if (sec === 'bal') return BAL;
   return [];
 }
 
 /* ---------- بنك الأسئلة (كل سؤال = qa من الدروس) ---------- */
 const QS = [];
+const OPTS = window.AR_OPTS || {};
 function collect(list, sec){
   list.forEach(L => (L.qa || []).forEach((x, i) => {
-    QS.push({ id: L.id + '-' + (i + 1), l: L.id, sec: sec, n: L.n, t: L.t, q: x.q, a: x.a });
+    const w = (OPTS[L.id] || [])[i];
+    /* a = الجواب الكامل · c = صيغته المختصرة في الكويز · w = خياراته الخاطئة */
+    QS.push({ id: L.id + '-' + (i + 1), l: L.id, sec: sec, n: L.n, t: L.t, q: x.q, a: x.a, c: w ? w[0] : x.a, w: w ? w.slice(1) : null });
   }));
 }
-collect(LIT, 'lit'); collect(EXT, 'lit'); collect(QAW, 'qaw'); collect(BAL, 'bal');
+collect(LIT, 'lit'); collect(EXT, 'lit'); collect(BAL, 'bal');
 
 const hx = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
 const shuf = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -69,8 +69,8 @@ function arStat(){
   const known = QS.filter(q => qlv(q.id) >= 1).length;
   const read = ALL.filter(L => h.read[L.id]).length;
   const pct = Math.round((known / Math.max(1, QS.length)) * 70 + (read / Math.max(1, ALL.length)) * 30);
-  return { total: QS.length, known: known, lessons: ALL.length, read: read, wrong: h.wrong.length, pct: pct,
-    lit: LIT.length + EXT.length, qaw: QAW.length, bal: BAL.length };
+  return { total: QS.length, known: known, lessons: ALL.length, read: read, wrong: QS.filter(q => h.wrong.includes(q.id)).length, pct: pct,
+    lit: LIT.length + EXT.length, bal: BAL.length };
 }
 
 const AR = { s: 'choose', el: null, sec: null, lesson: null, q: null, qaOpen: false };
@@ -101,8 +101,8 @@ function vChoose(){
     top('back', '↩ المواد', '📖 اللغة العربية', '<button type="button" class="ht-mini" data-act="asearch">🔍 بحث</button>') +
     '<div class="ht-hero ar-hero">' +
       '<div class="ht-hero-tx"><span class="ar-hero-k">السنة الثالثة ثانوي · الشعب العلمية</span>' +
-      '<h2>اللغة العربية — الأدب والقواعد والبلاغة</h2>' +
-      '<p><b>' + st.lit + '</b> محورًا وملحقًا في الأدب · <b>' + st.qaw + '</b> دروس قواعد · <b>' + st.bal + '</b> دروس بلاغة · <b>' + st.total + '</b> سؤالًا محلولًا</p>' +
+      '<h2>اللغة العربية — الأدب والبلاغة</h2>' +
+      '<p><b>' + st.lit + '</b> محورًا وملحقًا في الأدب · <b>' + st.bal + '</b> دروس بلاغة · <b>' + st.total + '</b> سؤالًا محلولًا</p>' +
       '<p>حلّلت <b>' + st.known + '</b> من ' + st.total + ' سؤالًا · قرأت <b>' + st.read + '</b> من ' + st.lessons + ' درسًا</p></div>' +
       ring(st.pct) +
     '</div>' +
@@ -218,8 +218,9 @@ function vRead(L){
   );
 }
 
-/* ---------- القاعدة: خيارات «ما هذه الدولة» للأسئلة = نفس الدرس ثم نفس القسم ---------- */
+/* ---------- الخيارات: من data/arabic-options.js، وإن لم توجد فأجوبة قريبة من نفس الدرس ---------- */
 function makeOpts(q){
+  if (q.w) return shuf([q.c, ...q.w]);
   const seen = new Set([q.a]);
   const cand = QS.filter(x => x.id !== q.id && !seen.has(x.a));
   const L = cand.filter(x => x.l === q.l).sort((a, b) => Math.abs(a.a.length - q.a.length) - Math.abs(b.a.length - q.a.length));
@@ -263,7 +264,7 @@ function vQuiz(){
   const best = ARM().best[scopeKey(g.scope)];
   const opts = q.opts.map((t, ix) => {
     let cls = 'ht-opt ar-opt';
-    if (g.lock) { if (t === q.a) cls += ' good'; else if (ix === g.pick) cls += ' bad'; }
+    if (g.lock) { if (t === q.c) cls += ' good'; else if (ix === g.pick) cls += ' bad'; }
     return '<button type="button" class="' + cls + '" data-act="aans" data-v="' + ix + '"' + (g.lock ? ' disabled' : '') + '>' + hx(t) + '</button>';
   }).join('');
   const exp = g.lock
@@ -357,7 +358,7 @@ function vSearch(){
   AR.s = 'search'; AR.q = null;
   put(
     top('achoose', '↩ الأقسام', '🔍 البحث في دروس العربية', '') +
-    '<div class="ar-search"><input type="search" id="arSearch" class="ar-inp" placeholder="ابحث في الأدب والقواعد والبلاغة..." autocomplete="off" inputmode="search" aria-label="ابحث"></div>' +
+    '<div class="ar-search"><input type="search" id="arSearch" class="ar-inp" placeholder="ابحث في الأدب والبلاغة..." autocomplete="off" inputmode="search" aria-label="ابحث"></div>' +
     '<div id="arSearchRes"><div class="ar-empty">🔍 اكتب كلمتين على الأقل: «التشبيه»، «إذ»، «فنّ المقال»، «محمد صالح باوية»...</div></div>'
   );
   const inp = AR.el ? AR.el.querySelector('#arSearch') : null;
@@ -394,7 +395,7 @@ function onClick(e){
     case 'aans': {
       const g = AR.q; if (!g || g.lock) return;
       const ix = +v; const q = g.items[g.i];
-      const ok = q.opts[ix] === q.a;
+      const ok = q.opts[ix] === q.c;
       g.lock = true; g.pick = ix; g.ok = ok;
       if (ok) g.score++; else g.miss.push({ q: q.q, a: q.a, given: q.opts[ix] });
       markQ(q, ok);
@@ -429,7 +430,7 @@ window.openArabic = function(){ AR.s = 'choose'; AR.sec = null; AR.lesson = null
 window.openArabicAt = function(k){
   openArabic();
   try {
-    if (k === 'lit' || k === 'qaw' || k === 'bal') vSec(k);
+    if (k === 'lit' || k === 'bal') vSec(k);
     else if (k === 'quiz') arStart({ t: 'all' });
     else if (k === 'wrong') arStart({ t: 'wrong' });
   } catch (e) {}
@@ -447,5 +448,7 @@ window.renderArabic = function(stage){
   else vChoose();
 };
 window.arStat = arStat;
+/* الرئيسية تُرسم قبل تحميل هذا الملف، فنعيد رسمها ليظهر العدد الصحيح للدروس والأسئلة */
+if (ST.view === 'welcome') render();
 window.__AR = { data: D, lessons: ALL, qs: QS, stat: arStat, store: ARM, ls: secLessons, secs: SECS };
 })();

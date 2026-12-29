@@ -44,10 +44,6 @@ body[data-view="welcome"] .wl-more{ display:flex; flex-direction:column; gap:10p
 body[data-view="welcome"] .wl-more .pf-cta{ margin:0 !important; padding:10px 12px !important; gap:10px !important; }
 body[data-view="welcome"] .wl-more .pf-cta .pfc-tx span{ display:none !important; }
 body[data-view="welcome"] .wl-more .pfc-av{ width:40px !important; height:40px !important; }
-body[data-view="welcome"] .wl-more .rw-teaser{ margin:0 !important; padding:14px 14px !important; }
-body[data-view="welcome"] .wl-more .rw-teaser h3{ font-size:16px !important; margin:6px 0 !important; }
-body[data-view="welcome"] .wl-more .rw-teaser p{ font-size:13px !important; line-height:1.7 !important; margin:0 0 8px !important; }
-body[data-view="welcome"] .wl-more .rw-row span{ font-size:11.5px !important; padding:4px 9px !important; }
 body[data-view="welcome"] .wl-more .wl-widerow{ margin:0 !important; }
 
 /* 6) الأدعية السفلية: أصغر وأهدأ */
