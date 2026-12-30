@@ -91,7 +91,7 @@ function renderWelcome(el){
   <div class="wl-tools">${tools.map(t=>'<span><i>'+t[0]+'</i>'+t[1]+'</span>').join('')}</div>
   <div class="hb-sec"><b>🧭 كيف تشتغل؟</b><small>ثلاث خطوات بسيطة</small></div>
   <div class="wl-steps">
-    <div><i>1</i><b>اختر المادة</b><span>إنجليزي، فرنسي، تاريخ، جغرافيا أو شريعة</span></div>
+    <div><i>1</i><b>اختر المادة</b><span>إنجليزي، فرنسي، تاريخ، جغرافيا، شريعة أو عربية</span></div>
     <div><i>2</i><b>تدرّب باللعب</b><span>بطاقات، كويز، مطابقة وتحديات</span></div>
     <div><i>3</i><b>تابع تقدّمك</b><span>يحفظ الموقع أخطاءك ويراجعها لك</span></div>
   </div>

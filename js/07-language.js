@@ -55,7 +55,7 @@ function renderLangPicker(el){
       <div class="unit-card" role="button" tabindex="0" id="openHistory" aria-label="التاريخ">
         <div class="icon" style="font-size:54px;line-height:60px">📜</div><div class="name">التاريخ</div><div class="sub">مادة جديدة</div>
         <div class="desc">تواريخ البكالوريا ★ مع ألعاب حفظ وترتيب زمني</div><div class="count">${(window.__HT?window.__HT.E.length:0)} تاريخًا · 3 وحدات</div>
-        <div class="bar"><i style="width:${window.__HT?Math.round(window.__HT.E.filter(e=>window.__HT.lv(e.id)>=2).length/window.__HT.E.length*100):0}%"></i></div><div class="mini">📈 تواريخ الوحدات الثلاث، والشخصيات والمصطلحات قريبًا</div>
+        <div class="bar"><i style="width:${window.__HT?Math.round(window.__HT.E.filter(e=>window.__HT.lv(e.id)>=2).length/window.__HT.E.length*100):0}%"></i></div><div class="mini">📈 تواريخ الوحدات الثلاث + الشخصيات والمصطلحات</div>
       </div>
       <div class="unit-card" role="button" tabindex="0" id="openGeo" aria-label="الجغرافيا">
         <div class="icon" style="font-size:54px;line-height:60px">🌍</div><div class="name">الجغرافيا</div><div class="sub">مادة جديدة</div>
