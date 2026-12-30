@@ -5,7 +5,7 @@
 // ============================================================
 function renderNav(){
   const nav = $('#mainNav'); if(!nav) return;
-  if((!curLang() && ST.view !== 'study') || ST.view === 'welcome' || ST.view === 'hist' || ST.view === 'sharia' || ST.view === 'geo' || ST.view === 'ar' || ST.view === 'philo'){ nav.innerHTML = ''; nav.style.display = 'none'; return; }
+  if((!curLang() && ST.view !== 'study') || ST.view === 'welcome' || ST.view === 'hist' || ST.view === 'sharia' || ST.view === 'geo' || ST.view === 'ar'){ nav.innerHTML = ''; nav.style.display = 'none'; return; }
   nav.style.display = '';
   const L = curLang(), due = dueTerms().length;
   const items = [
@@ -39,7 +39,6 @@ function render(){
     if(ST.view === 'sharia'){ renderSharia(stage); const ub1 = $('.byline b'); if(ub1) ub1.textContent = (window.shariaStat ? window.shariaStat().quizzes : 18) + ' كويزًا'; if(changed) stage.classList.add('view'); return; }
     if(ST.view === 'geo'){ if(window.renderGeo) renderGeo(stage); const ubg = $('.byline b'); if(ubg) ubg.textContent = '3 وحدات'; if(changed) stage.classList.add('view'); return; }
     if(ST.view === 'ar'){ if(window.renderArabic) renderArabic(stage); const uba = $('.byline b'); if(uba) uba.textContent = '3 أقسام'; if(changed) stage.classList.add('view'); return; }
-    if(ST.view === 'philo'){ if(window.renderPhilosophy) renderPhilosophy(stage); const ubp = $('.byline b'); if(ubp) ubp.textContent = (window.phStat ? window.phStat().quizzes : 11) + ' كويزًا'; if(changed) stage.classList.add('view'); return; }
     const fn = curLang() ? ({ home:renderHome, review:renderReview, stats:renderStats, settings:renderSettings }[ST.view] || renderHome) : renderLangPicker;
     fn(stage);
   }

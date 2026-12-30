@@ -8,7 +8,6 @@ function renderWelcome(el){
   const H=window.__HT||null, L=curLang();
   const shariaStat = window.shariaStat ? window.shariaStat() : {quizzes:0,total:0,known:0,pct:0};
   const arStat = window.arStat ? window.arStat() : {total:0,known:0,pct:0};
-  const phStat = window.phStat ? window.phStat() : {total:0,known:0,pct:0};
   const GS = window.__GEO ? window.__GEO.stat() : null;
   const nEn=ALL_BY_LANG.en.length, nFr=ALL_BY_LANG.fr.length;
   const nHist=H?H.E.length:0, nPeo=H?H.PE.length:0, nTer=H?H.TE.length:0;
@@ -87,22 +86,12 @@ function renderWelcome(el){
       <div class="pc">${arStat.pct}%</div>
       <div class="hb-jump"><button type="button" data-k="img">🎨 صور بيانية</button><button type="button" data-k="bad">✨ محسّنات</button><button type="button" data-k="txt">📜 مقاطع</button></div>
     </div>
-    <div class="hb-unit hb-sub ph-unit" style="--ac:#4f46e5" role="button" tabindex="0" id="wlPhilo" aria-label="الفلسفة">
-      <span class="go" aria-hidden="true">‹</span>
-      <span class="hb-new">جديد ✨</span>
-      <div class="ic">🧠</div>
-      <div class="nm">الفلسفة</div>
-      <div class="tt">${phStat.quizzes} كويزًا · ${phStat.total} سؤالًا</div>
-      <div class="hb-bar"><i style="width:${phStat.pct}%"></i></div>
-      <div class="pc">${phStat.pct}%</div>
-      <div class="hb-jump"><button type="button" data-k="val">🧭 قيمة الفلسفة</button><button type="button" data-k="sci">🔬 العلوم</button><button type="button" data-k="hum">🧠 الإنسان</button></div>
-    </div>
   </div>
   ${soonSubjects()}
   <div class="wl-tools">${tools.map(t=>'<span><i>'+t[0]+'</i>'+t[1]+'</span>').join('')}</div>
   <div class="hb-sec"><b>🧭 كيف تشتغل؟</b><small>ثلاث خطوات بسيطة</small></div>
   <div class="wl-steps">
-    <div><i>1</i><b>اختر المادة</b><span>إنجليزي، فرنسي، تاريخ، جغرافيا، شريعة، عربية أو فلسفة</span></div>
+    <div><i>1</i><b>اختر المادة</b><span>إنجليزي، فرنسي، تاريخ، جغرافيا، شريعة أو عربية</span></div>
     <div><i>2</i><b>تدرّب باللعب</b><span>بطاقات، كويز، مطابقة وتحديات</span></div>
     <div><i>3</i><b>تابع تقدّمك</b><span>يحفظ الموقع أخطاءك ويراجعها لك</span></div>
   </div>
@@ -131,8 +120,6 @@ function renderWelcome(el){
   if(gb){ act(gb,()=>{ if(window.openGeo) openGeo(); }); $$('.hb-jump button',gb).forEach(x=>x.addEventListener('click',e=>{ e.stopPropagation(); if(window.openGeoAt) openGeoAt(x.dataset.k); })); }
   const ab=$('#wlAr',el);
   if(ab){ act(ab,()=>{ if(window.openArabic) openArabic(); }); $$('.hb-jump button',ab).forEach(x=>x.addEventListener('click',e=>{ e.stopPropagation(); if(window.openArabicAt) openArabicAt(x.dataset.k); })); }
-  const phb=$('#wlPhilo',el);
-  if(phb){ act(phb,()=>{ if(window.openPhilo) openPhilo(); }); $$('.hb-jump button',phb).forEach(x=>x.addEventListener('click',e=>{ e.stopPropagation(); if(window.openPhiloAt) openPhiloAt(x.dataset.k); })); }
   $$('.hb-sub[data-lang] .hb-jump button',el).forEach(x=>x.addEventListener('click',e=>{ e.stopPropagation(); meta.settings.lang=x.dataset.l; meta.dailySet=null; saveMeta(); go('home'); try{ openSet(UNITS[x.dataset.unit],'menu'); }catch(err){} }));
   $$('.hb-sub[data-lang]',el).forEach(n=>act(n,()=>{ meta.settings.lang=n.dataset.lang; meta.dailySet=null; saveMeta(); go('home'); }));
 }
