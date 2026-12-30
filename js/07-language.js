@@ -13,7 +13,8 @@ function socialRow(){
   return `<div class="social-row"><div class="social-title">📣 تواصل معنا</div><div class="social-btns">${SOCIALS.map(x=>`<a class="social-btn" style="--sc:${x.color}" href="${esc(x.url)}" target="_blank" rel="noopener"><span class="si">${x.svg}</span><span class="st"><b>${esc(x.name)}</b><small>${esc(x.hint)}</small></span></a>`).join('')}</div></div>`;
 }
 function soonSubjects(){
-  const L=[['💭','الفلسفة','#e07a1f']];
+  const L=[];
+  if(!L.length) return '';
   return `<div class="hb-sec"><b>⏳ مواد قادمة قريبًا</b><small>نشتغل عليها</small></div>
   <div class="soon-grid">${L.map(x=>`<button type="button" class="soon-card" style="--ac:${x[2]}" data-soon="${esc(x[1])}" aria-label="${esc(x[1])} — قريبًا"><span class="si">${x[0]}</span><b>${esc(x[1])}</b><em>قريبًا</em></button>`).join('')}</div>`;
 }
@@ -42,6 +43,7 @@ function renderLangPicker(el){
   const shariaStat = window.shariaStat ? window.shariaStat() : {quizzes:0,total:0,known:0,pct:0};
   const geoStat = window.__GEO ? window.__GEO.stat() : {t:0,d:0,m:0,maps:0,pct:0};
   const arStat = window.arStat ? window.arStat() : {total:0,known:0,pct:0};
+  const phStat = window.phStat ? window.phStat() : {total:0,known:0,pct:0};
   el.innerHTML = `
     <div class="sec-title" style="justify-content:center;font-size:19px;margin-top:6px">📚 اختر المادة <small>تقدر تغيّرها بأي وقت</small></div>
     <div class="landing-grid lang-grid">
@@ -72,12 +74,18 @@ function renderLangPicker(el){
         <div class="desc">صور بيانية ومحسّنات وأسئلة على مقاطع</div><div class="count">${arStat.total} سؤالًا تطبيقيًا</div>
         <div class="bar"><i style="width:${arStat.pct}%"></i></div><div class="mini">📈 ${arStat.pct}% متقن · ${arStat.known}/${arStat.total} سؤال</div>
       </div>
+      <div class="unit-card" role="button" tabindex="0" id="openPhilo" aria-label="الفلسفة">
+        <div class="icon" style="font-size:54px;line-height:60px">🧠</div><div class="name">الفلسفة</div><div class="sub">مادة جديدة</div>
+        <div class="desc">المقاربات والمحاور: قيمة الفلسفة، الرياضيات، العلوم، الحرية</div><div class="count">${phStat.total} سؤالًا تطبيقيًا · 11 كويزًا</div>
+        <div class="bar"><i style="width:${phStat.pct}%"></i></div><div class="mini">📈 ${phStat.pct}% متقن · ${phStat.known}/${phStat.total} سؤال</div>
+      </div>
     </div>
     ${soonSubjects()}
     ${feedbackCard()}`;
   const hb=$('#openHistory', el); if(hb){ hb.addEventListener('click', ()=>openHistory()); hb.addEventListener('keydown', e=>{ if(e.key==='Enter' || e.key===' '){ e.preventDefault(); openHistory(); } }); }
   const sb=$('#openSharia', el); if(sb){ sb.addEventListener('click', ()=>openSharia()); sb.addEventListener('keydown', e=>{ if(e.key==='Enter' || e.key===' '){ e.preventDefault(); openSharia(); } }); }
   const ab=$('#openArabic', el); if(ab){ const open=()=>{ if(window.openArabic) openArabic(); }; ab.addEventListener('click', open); ab.addEventListener('keydown', e=>{ if(e.key==='Enter' || e.key===' '){ e.preventDefault(); open(); } }); }
+  const pb=$('#openPhilo', el); if(pb){ const open=()=>{ if(window.openPhilo) openPhilo(); }; pb.addEventListener('click', open); pb.addEventListener('keydown', e=>{ if(e.key==='Enter' || e.key===' '){ e.preventDefault(); open(); } }); }
   const gb=$('#openGeo', el); if(gb){ const open=()=>{ if(window.openGeo) openGeo(); }; gb.addEventListener('click', open); gb.addEventListener('keydown', e=>{ if(e.key==='Enter' || e.key===' '){ e.preventDefault(); open(); } }); }
   $$('.unit-card[data-lang]', el).forEach(c=>{
     const pick = ()=>{ meta.settings.lang = c.dataset.lang; meta.dailySet = null; saveMeta(); go('home'); };
